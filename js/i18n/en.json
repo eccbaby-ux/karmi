@@ -93,7 +93,7 @@
 "feat.3.t": "Up to 4 players",
 "feat.3.d": "Online across PC and phone, or against bots at four difficulty levels.",
 "feat.4.t": "11 languages",
-"feat.4.d": "English, Hebrew, Arabic, Russian, Chinese, Japanese, Spanish and more.",
+"feat.4.d": "English, Chinese, Spanish, Arabic, French, Portuguese, Russian and more.",
 "trailer.kicker": "The story",
 "trailer.title": "How the war began",
 "trailer.sub": "One arrow, one oath, four kingdoms. 90 seconds.",
@@ -121,5 +121,6 @@
 "foot.trailer": "Story",
 "foot.reqs": "Requirements",
 "foot.copy": "© 2026 Karmi · an independent game",
-"foot.free": "Karmi is free to play."
+"foot.free": "Karmi is free to play.",
+"lang.label": "Language"
 }

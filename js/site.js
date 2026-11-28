@@ -2,23 +2,23 @@
    Every language has its own page, /karmi/<lang>/, pre-filled in that language with its own share tags
    (tools/build_pages.py from js/i18n/<lang>.json). The address bar therefore always says which language
    is on screen, and a copied or shared link opens in that language. The root /karmi/ only chooses a
-   language (?lang=, then the saved choice, then the browser, then Hebrew) in a small script in <head>. */
+   language (?lang=, then the saved choice, then the browser, then English) in a small script in <head>. */
 (function () {
-  // Community links: paste each address here when the account exists. An empty one stays "coming soon".
-  var LINKS = { discord: "", whatsapp: "https://chat.whatsapp.com/HjeC4guNKvhDaCUSSGif28", youtube: "" };
 
   var REPO = "eccbaby-ux/karmi-releases";
   var DL = "https://github.com/" + REPO + "/releases/latest/download/";
   // Baked fallback = release v0.1.0-26112722 (2026-11-27); the live call below replaces it.
   var REL = { name: "0.1.0", code: "26112722", pc: 1204621378, apk: 831464886, date: "2026-11-27" };
 
-  // The game's 11 languages, in the order of the in-game picker.
+  // The game's 11 languages, largest by number of speakers first.
   var LANGS = [
-    { c: "he", n: "עברית", rtl: true }, { c: "en", n: "English" }, { c: "ar", n: "العربية", rtl: true },
-    { c: "ru", n: "Русский" }, { c: "de", n: "Deutsch" }, { c: "es", n: "Español" }, { c: "fr", n: "Français" },
-    { c: "pt", n: "Português" }, { c: "pl", n: "Polski" }, { c: "zh", n: "中文" }, { c: "ja", n: "日本語" }
+    { c: "en", n: "English" }, { c: "zh", n: "中文" }, { c: "es", n: "Español" }, { c: "ar", n: "العربية", rtl: true },
+    { c: "fr", n: "Français" }, { c: "pt", n: "Português" }, { c: "ru", n: "Русский" }, { c: "de", n: "Deutsch" },
+    { c: "ja", n: "日本語" }, { c: "pl", n: "Polski" }, { c: "he", n: "עברית", rtl: true }
   ];
-  var lang = document.documentElement.lang || "he";
+  var lang = document.documentElement.lang || "en";
+  // Community links: paste each address here when the account exists. An empty one stays "coming soon".
+  var LINKS = { discord: "", whatsapp: lang === "he" ? "https://chat.whatsapp.com/HjeC4guNKvhDaCUSSGif28" : "", youtube: "" };
   // Site root, from this script's own address (…/karmi/js/site.js), so language pages work from any folder.
   var ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/js\/site\.js(\?.*)?$/, "");
 

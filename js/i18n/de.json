@@ -93,7 +93,7 @@
 "feat.3.t": "Bis zu 4 Spieler",
 "feat.3.d": "Online zwischen PC und Handy oder gegen Bots in vier Schwierigkeitsstufen.",
 "feat.4.t": "11 Sprachen",
-"feat.4.d": "Deutsch, Englisch, Französisch, Spanisch, Russisch, Arabisch, Hebräisch und mehr.",
+"feat.4.d": "Englisch, Chinesisch, Spanisch, Arabisch, Französisch, Deutsch und mehr.",
 "trailer.kicker": "Die Geschichte",
 "trailer.title": "Wie der Krieg begann",
 "trailer.sub": "Ein Pfeil, ein Schwur, vier Königreiche. 90 Sekunden.",
@@ -121,5 +121,6 @@
 "foot.trailer": "Geschichte",
 "foot.reqs": "Systemanforderungen",
 "foot.copy": "© 2026 Karmi · ein unabhängiges Spiel",
-"foot.free": "Karmi ist kostenlos spielbar."
+"foot.free": "Karmi ist kostenlos spielbar.",
+"lang.label": "Sprache"
 }

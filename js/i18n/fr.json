@@ -93,7 +93,7 @@
 "feat.3.t": "Jusqu'à 4 joueurs",
 "feat.3.d": "En ligne entre PC et mobile, ou contre des bots sur quatre niveaux de difficulté.",
 "feat.4.t": "11 langues",
-"feat.4.d": "Français, anglais, espagnol, allemand, russe, arabe, hébreu et plus.",
+"feat.4.d": "Anglais, chinois, espagnol, arabe, français, portugais, russe et plus.",
 "trailer.kicker": "L'histoire",
 "trailer.title": "Comment la guerre a commencé",
 "trailer.sub": "Une flèche, un serment, quatre royaumes. 90 secondes.",
@@ -121,5 +121,6 @@
 "foot.trailer": "L'histoire",
 "foot.reqs": "Configuration requise",
 "foot.copy": "© 2026 Karmi · un jeu indépendant",
-"foot.free": "Karmi est gratuit."
+"foot.free": "Karmi est gratuit.",
+"lang.label": "Langue"
 }
