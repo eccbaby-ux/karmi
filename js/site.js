@@ -4,7 +4,7 @@
    has tags), data-i18n-html="key", data-i18n-aria="key" (aria-label) and data-i18n-alt="key" (img alt). */
 (function () {
   // Community links: paste each address here when the account exists. An empty one stays "coming soon".
-  var LINKS = { discord: "", whatsapp: "", youtube: "" };
+  var LINKS = { discord: "", whatsapp: "https://chat.whatsapp.com/HjeC4guNKvhDaCUSSGif28", youtube: "" };
 
   var REPO = "eccbaby-ux/karmi-releases";
   var DL = "https://github.com/" + REPO + "/releases/latest/download/";
