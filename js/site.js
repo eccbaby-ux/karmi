@@ -6,7 +6,9 @@
 (function () {
 
   var REPO = "eccbaby-ux/karmi-releases";
-  var DL = "https://github.com/" + REPO + "/releases/latest/download/";
+  // Downloads go through the download counter (Cloudflare Worker, website/dl-counter): it counts one
+  // download by country and page language, keeps no IP, then sends the visitor on to the newest file on GitHub.
+  var COUNTER = "https://karmi-dl.dl-counter.workers.dev/";
   // Baked fallback = release v0.1.0-26112722 (2026-11-27); the live call below replaces it.
   var REL = { name: "0.1.0", code: "26112722", pc: 1204621378, apk: 831464886, date: "2026-11-27" };
 
@@ -63,8 +65,8 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu && !menu.hidden) { openMenu(false); btn.focus(); } });
 
-  // Fixed always-latest links: the site never needs editing per release.
-  document.querySelectorAll("[data-dl]").forEach(function (a) { a.href = DL + (a.getAttribute("data-dl") === "pc" ? "Karmi_PC.zip" : "Karmi.apk"); });
+  // Fixed always-latest links (through the counter): the site never needs editing per release.
+  document.querySelectorAll("[data-dl]").forEach(function (a) { a.href = COUNTER + (a.getAttribute("data-dl") === "pc" ? "pc" : "apk") + "?l=" + lang; });
 
   Object.keys(LINKS).forEach(function (k) {
     if (!LINKS[k]) return;
