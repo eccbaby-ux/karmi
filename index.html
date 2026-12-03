@@ -50,7 +50,7 @@
 <style>
 :root{
   --bg:#110b07; --bg2:#1a110b; --wood:#24170e; --wood2:#2f1e12;
-  --gold:#d8b25a; --gold-hi:#f6e09a; --gold-dk:#7d5f25; --ink:#f0e5cc; --muted:#b8a582; --dim:#7f6f55;
+  --gold:#d8b25a; --gold-hi:#f6e09a; --gold-dk:#7d5f25; --ink:#f0e5cc; --muted:#b8a582; --dim:#9a8a6c;
   --red:#8f1d1a; --green:#2d6a2b;
   --k-manibo:#2f5fc0; --k-aramos:#b3261e; --k-sprakdat:#2f8f5b; --k-gerka:#d1a12a;
   --display:"Suez One",serif; --body:"Heebo",system-ui,sans-serif;
@@ -99,8 +99,8 @@ svg.i{width:1em;height:1em;flex:none}
   background:linear-gradient(180deg,#24170e,#150d08);border:1px solid var(--gold-dk);border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.65)}
 .langmenu a{display:block;text-decoration:none;width:100%;text-align:start;background:none;border:0;border-radius:8px;padding:8px 14px;color:var(--ink);font:500 15px/1.3 system-ui,sans-serif;cursor:pointer}
 .langmenu a:hover,.langmenu a:focus-visible{background:rgba(216,178,90,.14);color:var(--gold-hi)}
-.langmenu a[aria-selected=true]{color:var(--gold-hi);background:rgba(216,178,90,.1);box-shadow:inset 3px 0 0 var(--gold)}
-:root[dir=rtl] .langmenu a[aria-selected=true]{box-shadow:inset -3px 0 0 var(--gold)}
+.langmenu a[aria-current]{color:var(--gold-hi);background:rgba(216,178,90,.1);box-shadow:inset 3px 0 0 var(--gold)}
+:root[dir=rtl] .langmenu a[aria-current]{box-shadow:inset -3px 0 0 var(--gold)}
 
 /* game buttons: the game's own 9-slice button art */
 .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 10px;border-style:solid;border-width:0 34px;
@@ -138,7 +138,7 @@ svg.i{width:1em;height:1em;flex:none}
 .verpill b{color:var(--gold-hi);font-weight:700}
 .verpill .auto{display:inline-flex;align-items:center;gap:6px;color:#bfe3a8}
 .scrollcue{position:absolute;bottom:22px;left:50%;translate:-50% 0;width:26px;height:42px;border:2px solid var(--gold-dk);border-radius:14px}
-.scrollcue::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:cue 1.8s infinite}
+.scrollcue::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:cue 1.8s 4}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
 /* features band */
@@ -215,10 +215,10 @@ td{color:var(--ink)}
 .king .por::after{content:"";position:absolute;inset:0;background:url(media/ui-medallion-clear.webp) center/contain no-repeat}
 .king .body{padding:6px 18px 22px;text-align:center;flex:1;border-top:3px solid var(--kc)}
 .king h3{font:400 30px var(--display);color:var(--gold-hi);line-height:1.15}
-.king .landname{color:var(--kc2,var(--kc));font-weight:700;font-size:13.5px;letter-spacing:.04em;filter:brightness(1.5)}
+.king .landname{color:var(--kc2,var(--kc));font-weight:700;font-size:13.5px;letter-spacing:.04em}
 .king .heroname{margin-top:12px;font:400 18px var(--display);color:var(--ink)}
 .king .role{color:var(--muted);font-size:13.5px;line-height:1.45}
-.k-manibo{--kc:var(--k-manibo)} .k-aramos{--kc:var(--k-aramos)} .k-sprakdat{--kc:var(--k-sprakdat)} .k-gerka{--kc:var(--k-gerka)}
+.k-manibo{--kc:var(--k-manibo);--kc2:#6f9dff} .k-aramos{--kc:var(--k-aramos);--kc2:#ff6a5c} .k-sprakdat{--kc:var(--k-sprakdat);--kc2:#46d688} .k-gerka{--kc:var(--k-gerka);--kc2:#f2c64a}
 .servi{margin-top:34px;display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;padding:6px}
 .servi img{width:180px;height:180px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 2px #7a4fb0,0 0 30px rgba(140,80,220,.35)}
 .servi h3{font:400 28px var(--display);color:#d9c2ff}
@@ -253,13 +253,57 @@ td{color:var(--ink)}
 /* footer */
 footer{border-top:1px solid rgba(216,178,90,.25);background:#0c0805;padding:56px 0 30px;color:var(--muted);font-size:14.5px}
 .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
-footer h4{color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+footer .fh{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
 footer ul{list-style:none;padding:0;display:grid;gap:8px}
 footer a:hover{color:var(--gold-hi)}
 .fbot{margin-top:40px;padding-top:20px;border-top:1px solid rgba(216,178,90,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 
-a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,video:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scrollcue::after{animation:none}.gbtn,.gallery img{transition:none}}
+
+/* accessibility (2026-12-03): skip link, hidden labels, menu, transcript, user options */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;top:-60px;inset-inline-start:12px;z-index:100;padding:10px 18px;border-radius:0 0 10px 10px;background:var(--gold-hi);color:#140c06;font-weight:700;transition:top .15s}
+.skip:focus{top:0}
+main:focus{outline:none}
+.transcript{margin-top:16px;color:var(--muted);font-size:15px}
+.transcript summary{cursor:pointer;color:var(--gold-hi);font-weight:700;display:inline-block;padding:4px 0}
+.transcript ol{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:6px;color:var(--ink)}
+.cc[aria-disabled=true]{cursor:default}
+.a11yw{position:fixed;bottom:16px;inset-inline-start:16px;z-index:90}
+.a11yw>button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);background:#1f4fa8;color:#fff;cursor:pointer;box-shadow:0 0 0 3px #120a06,0 8px 20px rgba(0,0,0,.6)}
+.a11yw>button svg{width:30px;height:30px}
+.a11yp{position:absolute;bottom:64px;inset-inline-start:0;width:min(300px,calc(100vw - 32px));padding:14px;border-radius:12px;background:linear-gradient(180deg,#24170e,#150d08);border:1px solid var(--gold-dk);box-shadow:0 18px 40px rgba(0,0,0,.7)}
+.a11yp h2{font:700 17px var(--body);color:var(--gold-hi);margin:0 0 10px}
+.a11yp .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11yp button,.a11yp a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--gold-dk);background:#1a110b;color:var(--ink);font:600 14px/1.25 var(--body);cursor:pointer;text-align:center}
+.a11yp button[aria-pressed=true]{background:var(--gold-hi);color:#140c06;border-color:var(--gold-hi)}
+.a11yp .wide{grid-column:1/-1}
+.a11yp a{text-decoration:underline}
+.a11yp .x{position:absolute;top:8px;inset-inline-end:8px;min-height:32px;width:32px;padding:0;border:0;background:none;font-size:22px;color:var(--muted)}
+html.a11y-z1 body{zoom:1.15} html.a11y-z2 body{zoom:1.3} html.a11y-z3 body{zoom:1.5}
+html.a11y-contrast{--ink:#fff;--muted:#fff;--dim:#fff;--gold:#ffd23f;--gold-hi:#ffe27a;--gold-dk:#ffd23f}
+html.a11y-contrast body{background:#000}
+html.a11y-contrast .gold-text{background:none;color:#ffe27a;filter:none}
+html.a11y-contrast :is(p,td,th,li,small,span,div,.step p,.hero .sub){color:inherit}
+html.a11y-contrast .hero::after{background:rgba(0,0,0,.82)}
+html.a11y-contrast :is(.band,.cc,.king,.notebox,footer,.nav){background:#000}
+html.a11y-contrast a{text-decoration:underline}
+html.a11y-links a:not(.gbtn):not(.brand):not(.skip){text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px}
+html.a11y-links a{outline:1px dashed var(--gold-hi);outline-offset:2px}
+html.a11y-font{--display:system-ui,Arial,sans-serif;--body:system-ui,Arial,sans-serif}
+html.a11y-font *{letter-spacing:0!important}
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.stmt{padding:120px 0 80px}
+.stmt .wrap{max-width:860px}
+.stmt h1{font-size:clamp(34px,5vw,56px);line-height:1.15}
+.stmt h2{font:400 26px var(--display);color:var(--gold-hi);margin:30px 0 8px}
+.stmt p,.stmt li{color:var(--ink);font-size:16.5px;margin-top:10px}
+.stmt ul{padding-inline-start:22px}
+.stmt a:not(.gbtn){color:var(--gold-hi);text-decoration:underline}
+.stmt .upd{color:var(--muted);font-size:14px;margin-top:6px}
+.stmt .back{margin-top:34px}
+@media (forced-colors:active){.gold-text{background:none;color:CanvasText;filter:none}.gbtn,.tab,.cc,.plate{border:2px solid ButtonText}.a11yw>button{border:2px solid ButtonText}}
 
 /* phone */
 @media (max-width:860px){
@@ -291,13 +335,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
   .cc{display:grid;grid-template-columns:64px 1fr;text-align:start;gap:0 16px;padding:18px;align-items:center}
   .cc .ic{width:56px;height:56px;margin:0;grid-row:span 2}.cc .ic svg{width:28px;height:28px}
   .fgrid{grid-template-columns:1fr 1fr}
+  .a11yw{bottom:12px;inset-inline-start:12px}.a11yw>button{width:46px;height:46px}
   .fgrid>div:first-child{grid-column:1/-1}
   table{font-size:13.5px}
 }
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M2 4.2 10 3v8.3H2zM11 2.9 22 1.3v10H11zM2 12.6h8V21l-8-1.1zM11 12.6h11v10.1L11 21.1z"/></symbol><symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M6 18c0 .55.45 1 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1c.55 0 1-.45 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8m17 0a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8m-4.97-5.84 1.3-1.3a.5.5 0 0 0-.71-.71l-1.48 1.48A5.8 5.8 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15a.5.5 0 0 0-.71.71l1.31 1.31A5.97 5.97 0 0 0 6 7h12c0-1.99-.97-3.75-2.47-4.84M10 5H9V4h1zm5 0h-1V4h1z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8M9.7 15.1V8.9l5.8 3.1z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5A10.4 10.4 0 0 0 3 17.2L1.6 22.5l5.4-1.4A10.4 10.4 0 1 0 12 1.5m0 18.9a8.5 8.5 0 0 1-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.5 8.5 0 1 1 12 20.4m4.7-6.3c-.3-.1-1.5-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3"/></symbol><symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17.6 17.6 0 0 0 15.3 4l-.5 1.1a16.3 16.3 0 0 0-5.6 0L8.7 4a17.5 17.5 0 0 0-4.3 1.3C1.7 9.4 1 13.3 1.3 17.2a17.7 17.7 0 0 0 5.4 2.7l1.1-1.8a11.4 11.4 0 0 1-1.8-.9l.4-.3a12.6 12.6 0 0 0 11.2 0l.4.3-1.8.9 1.1 1.8a17.6 17.6 0 0 0 5.4-2.7c.4-4.5-.8-8.4-3.1-11.9M8.9 14.9c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2m6.2 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2"/></symbol><symbol id="i-sword" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5H20.5V9.5L9 21 3 15zM6 12l6 6M4.5 19.5l-2 2"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 22V3m0 1h12l-2.5 4L17 12H5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-7 10v-1a6 6 0 0 1 12 0v1m2-18a4 4 0 0 1 0 8m6 10v-1a6 6 0 0 0-4-5.6"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.7-4.3L4 8m0-5v5h5M4 13a8 8 0 0 0 14.7 4.3L20 16m0 5v-5h-5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-6v-5m0-3.5v.1"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M2 4.2 10 3v8.3H2zM11 2.9 22 1.3v10H11zM2 12.6h8V21l-8-1.1zM11 12.6h11v10.1L11 21.1z"/></symbol><symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M6 18c0 .55.45 1 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1c.55 0 1-.45 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8m17 0a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8m-4.97-5.84 1.3-1.3a.5.5 0 0 0-.71-.71l-1.48 1.48A5.8 5.8 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15a.5.5 0 0 0-.71.71l1.31 1.31A5.97 5.97 0 0 0 6 7h12c0-1.99-.97-3.75-2.47-4.84M10 5H9V4h1zm5 0h-1V4h1z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8M9.7 15.1V8.9l5.8 3.1z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5A10.4 10.4 0 0 0 3 17.2L1.6 22.5l5.4-1.4A10.4 10.4 0 1 0 12 1.5m0 18.9a8.5 8.5 0 0 1-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.5 8.5 0 1 1 12 20.4m4.7-6.3c-.3-.1-1.5-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3"/></symbol><symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17.6 17.6 0 0 0 15.3 4l-.5 1.1a16.3 16.3 0 0 0-5.6 0L8.7 4a17.5 17.5 0 0 0-4.3 1.3C1.7 9.4 1 13.3 1.3 17.2a17.7 17.7 0 0 0 5.4 2.7l1.1-1.8a11.4 11.4 0 0 1-1.8-.9l.4-.3a12.6 12.6 0 0 0 11.2 0l.4.3-1.8.9 1.1 1.8a17.6 17.6 0 0 0 5.4-2.7c.4-4.5-.8-8.4-3.1-11.9M8.9 14.9c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2m6.2 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2"/></symbol><symbol id="i-sword" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5H20.5V9.5L9 21 3 15zM6 12l6 6M4.5 19.5l-2 2"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 22V3m0 1h12l-2.5 4L17 12H5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-7 10v-1a6 6 0 0 1 12 0v1m2-18a4 4 0 0 1 0 8m6 10v-1a6 6 0 0 0-4-5.6"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.7-4.3L4 8m0-5v5h5M4 13a8 8 0 0 0 14.7 4.3L20 16m0 5v-5h-5"/></symbol><symbol id="i-access" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4m8.5 5.5-5.5 1V13l2 8.2a1 1 0 0 1-1.95.45L13.3 15h-2.6l-1.75 6.65A1 1 0 0 1 7 21.2L9 13V8.5l-5.5-1a1 1 0 0 1 .35-1.97L9.4 6.5h5.2l5.55-.97a1 1 0 0 1 .35 1.97"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-6v-5m0-3.5v.1"/></symbol></svg>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top"><img src="media/icon.webp" alt=""><span data-i18n="hero.title">KARMI</span></a>
   <ul>
@@ -308,10 +354,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <li><a href="#community" data-i18n="nav.community">Community</a></li>
   </ul>
   <span class="sp"></span>
-  <div class="langpick"><button type="button" class="lang" data-lang-open aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Language"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-langname>English</span><svg class="i caret" aria-hidden="true" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="langmenu" role="listbox" data-i18n-aria="lang.label" aria-label="Language" hidden></ul></div>
+  <div class="langpick"><button type="button" class="lang" data-lang-open aria-expanded="false" aria-controls="langmenu" data-i18n-aria="lang.label" aria-label="Language"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-langname>English</span><svg class="i caret" aria-hidden="true" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><ul class="langmenu" id="langmenu" hidden></ul></div>
   <a class="gbtn sm play" href="#download" data-i18n="nav.play">Play now</a>
 </div></nav>
 
+<main id="main" tabindex="-1">
 <header class="hero" id="top"><div class="wrap">
   <div class="seal"><img src="media/icon.webp" alt=""></div>
   <span class="kicker" data-i18n="hero.kicker">Real-time strategy · PC & Android</span>
@@ -325,7 +372,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
   <div class="verpill"><span><span data-i18n="ver.label">Version</span> <b data-ver="name">0.1.0</b> · <span data-i18n="ver.build">build</span> <b data-ver="code">26112721</b></span><span class="auto"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="ver.auto">After you install it, the game updates itself</span></span></div>
 </div><span class="scrollcue" aria-hidden="true"></span></header>
 
-<div class="band"><div class="wrap feats">
+<div class="band"><h2 class="sr-only" data-i18n="a11y.feats">Game features</h2><div class="wrap feats">
   <div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#i-sword"/></svg></span><div><h3 data-i18n="feat.1.t">Hero and army</h3><p data-i18n="feat.1.d">Control your hero directly and command warriors, guards and builders.</p></div></div>
   <div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#i-flag"/></svg></span><div><h3 data-i18n="feat.2.t">Take territory</h3><p data-i18n="feat.2.d">Every territory makes the whole kingdom stronger. Build walls, hold the line.</p></div></div>
   <div class="feat"><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><h3 data-i18n="feat.3.t">Up to 4 players</h3><p data-i18n="feat.3.d">Online across PC and phone, or against bots at four difficulty levels.</p></div></div>
@@ -333,8 +380,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </div></div>
 
 <section class="world" id="world"><div class="wrap">
-  <div class="shead"><span class="ribbon" data-i18n="world.kicker">The world</span><h2 class="h-display gold-text" data-i18n="world.title">Four kingdoms. Only one will rule.</h2><p data-i18n="world.sub">Four kingdoms share South Karmi. Pick one, lead its hero and take territory. Whoever holds the most land wins.</p><i class="ornament"></i></div>
-  <div class="kingdoms">
+  <div class="shead"><span class="ribbon" data-i18n="world.kicker">The world</span><h2 class="h-display gold-text" id="world-h" data-i18n="world.title">Four kingdoms. Only one will rule.</h2><p data-i18n="world.sub">Four kingdoms share South Karmi. Pick one, lead its hero and take territory. Whoever holds the most land wins.</p><i class="ornament"></i></div>
+  <div class="kingdoms" role="region" tabindex="0" aria-labelledby="world-h">
     <article class="king k-manibo"><div class="land" style="background-image:url(media/land-manibo.webp)"><img class="flag" src="media/banner-manibo.webp" alt="" width="64" height="107" decoding="async"></div><div class="por"><img src="media/hero-manibo.webp" alt="" width="98" height="98" decoding="async"></div><div class="body"><h3 data-i18n="k.manibo">Ma'anibo</h3><div class="landname" data-i18n="k.manibo.land">Gold Coast · Sword and Shield</div><div class="heroname" data-i18n="k.manibo.hero">Rubelyus the Great</div><div class="role" data-i18n="k.manibo.role">Leader of the Barbarian tribe · founder of Ma'anibo</div></div></article>
     <article class="king k-aramos"><div class="land" style="background-image:url(media/land-aramos.webp)"><img class="flag" src="media/banner-aramos.webp" alt="" width="64" height="107" decoding="async"></div><div class="por"><img src="media/hero-aramos.webp" alt="" width="98" height="98" decoding="async"></div><div class="body"><h3 data-i18n="k.aramos">Aramos</h3><div class="landname" data-i18n="k.aramos.land">Lava Mountain · Hammer of Chaos</div><div class="heroname" data-i18n="k.aramos.hero">Gome the Priest</div><div class="role" data-i18n="k.aramos.role">Priest of Chaos · war leader of Aramos</div></div></article>
     <article class="king k-sprakdat"><div class="land" style="background-image:url(media/land-sprakdat.webp)"><img class="flag" src="media/banner-sprakdat.webp" alt="" width="64" height="107" decoding="async"></div><div class="por"><img src="media/hero-sprakdat.webp" alt="" width="98" height="98" decoding="async"></div><div class="body"><h3 data-i18n="k.sprakdat">Sprakdat</h3><div class="landname" data-i18n="k.sprakdat.land">The Forests · Bow and Crystal</div><div class="heroname" data-i18n="k.sprakdat.hero">Atelk, Crystal Shield</div><div class="role" data-i18n="k.sprakdat.role">Crystal Shield · army leader of Sprakdat</div></div></article>
@@ -345,7 +392,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 
 <section id="story"><div class="wrap trailer">
   <div class="txt"><span class="ribbon" data-i18n="trailer.kicker">The story</span><h2 class="h-display gold-text" data-i18n="trailer.title">How the war began</h2><p data-i18n="trailer.sub">One arrow, one oath, four kingdoms. 90 seconds.</p></div>
-  <div class="vframe plate"><video data-i18n-aria="trailer.title" aria-label="How the war began" controls preload="none" playsinline poster="media/poster.webp" src="media/story-en.mp4" data-src="media/story-{lang}.mp4"></video></div>
+  <div class="vframe plate"><video data-i18n-aria="trailer.title" aria-label="How the war began" controls preload="none" playsinline poster="media/poster.webp" src="media/story-en.mp4" data-src="media/story-{lang}.mp4"><track kind="captions" src="media/captions/story-en.vtt" srclang="en" label="English"></video><details class="transcript"><summary data-i18n="a11y.transcript">Read the story text</summary><ol data-transcript><li>One arrow. That was all it took to set a whole continent ablaze.</li><li>Karmi. An ancient land, forsaken by its gods. In its south, three peoples kept a fragile peace.</li><li>From across the sea came the barbarians. Rubelyus the Great founded Ma'anibo, and his eldest son, Pank, was born to inherit it.</li><li>One day, Pank felled Gilboa trees in Kalif... on Sprakdat's border.</li><li>In the shadows waited an Aradi scout. His name was Atelk.</li><li>He never asked who stood before him. He simply... did not miss.</li><li>Rubelyus demanded his son's killer.</li><li>But the Aradi never surrender their own. King Agrok refused, and named Atelk... Shield of the Crystal.</li><li>And Rubelyus swore: the whole south would be his.</li><li>From the belly of the volcano, Gome the Priest marched on a purge, in the name of Chaos.</li><li>From the canyons of Gerka, General Shabok went out... to hunt.</li><li>And among them all wanders Servi, granting gifts. To every side.</li><li>Four kingdoms. Eight years of war. And only one will rule the south.</li><li>And you... which kingdom will you lead?</li></ol></details></div>
 </div></section>
 
 <section id="download" style="padding-top:40px"><div class="wrap">
@@ -361,15 +408,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <section id="install" style="padding-top:40px"><div class="wrap">
   <div class="shead"><span class="ribbon" data-i18n="inst.kicker">Install</span><h2 class="h-display gold-text" data-i18n="inst.title">Three steps and you're in</h2></div>
   <div class="tabs" role="tablist">
-    <button class="tab on" data-tab="pc" data-tab-group="inst" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span data-i18n="inst.pc">Windows</span></button>
-    <button class="tab" data-tab="an" data-tab-group="inst" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span data-i18n="inst.android">Android</span></button>
+    <button type="button" class="tab on" role="tab" id="tab-pc" aria-controls="pane-pc" data-tab="pc" data-tab-group="inst" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span data-i18n="inst.pc">Windows</span></button>
+    <button type="button" class="tab" role="tab" id="tab-an" aria-controls="pane-an" tabindex="-1" data-tab="an" data-tab-group="inst" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span data-i18n="inst.android">Android</span></button>
   </div>
-  <div class="steps" data-pane="pc" data-pane-group="inst">
+  <div class="steps" role="tabpanel" id="pane-pc" aria-labelledby="tab-pc" data-pane="pc" data-pane-group="inst">
     <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="pc.1.t">Download</h3><p data-i18n-html="pc.1.d">Download Karmi_PC.zip (about 1.2 GB).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="pc.2.t">Extract</h3><p data-i18n-html="pc.2.d">Right-click the file → <b>Extract All</b>, into a new folder. You need about 4 GB free.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="pc.3.t">Launch</h3><p data-i18n-html="pc.3.d">Run <b>Karmi.exe</b>. If the blue Windows screen appears, click <b>More info</b>, then <b>Run anyway</b>.</p></div>
   </div>
-  <div class="steps" data-pane="an" data-pane-group="inst" hidden>
+  <div class="steps" role="tabpanel" id="pane-an" aria-labelledby="tab-an" data-pane="an" data-pane-group="inst" hidden>
     <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="an.1.t">Download</h3><p data-i18n-html="an.1.d">Open this site on your phone and download Karmi.apk (about 830 MB, Wi‑Fi is best).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="an.2.t">Allow</h3><p data-i18n-html="an.2.d">Open the file. If the phone asks, turn on <b>Allow from this source</b> for your browser or file manager.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="an.3.t">Play</h3><p data-i18n-html="an.3.d">Tap <b>Install</b> and open Karmi.</p></div>
@@ -384,7 +431,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
   <div class="shead"><span class="ribbon" data-i18n="req.kicker">System requirements</span><h2 class="h-display gold-text" data-i18n="req.title">What it runs on</h2></div>
   <div class="reqs">
     <div class="rtable plate"><h3><svg aria-hidden="true"><use href="#i-win"/></svg>Windows</h3>
-      <table><thead><tr><th></th><th data-i18n="req.col.min">Minimum</th><th data-i18n="req.col.tested">Tested on</th></tr></thead><tbody>
+      <table><thead><tr><td></td><th data-i18n="req.col.min">Minimum</th><th data-i18n="req.col.tested">Tested on</th></tr></thead><tbody>
         <tr><th data-i18n="req.os">System</th><td colspan="2" data-i18n="req.pc.os">Windows 10 / 11, 64-bit</td></tr>
         <tr><th data-i18n="req.gpu">Graphics</th><td><span data-i18n="req.pc.gpu">DirectX 11 graphics card</span></td><td data-i18n="req.pc.gpu.t">NVIDIA RTX 3050 (4 GB)</td></tr>
         <tr><th data-i18n="req.ram">Memory</th><td><span data-i18n="req.pc.ram">8 GB</span><span class="est" data-i18n="req.est">estimate</span></td><td>—</td></tr>
@@ -392,7 +439,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
         <tr><th data-i18n="req.net">Network</th><td colspan="2" data-i18n="req.net.v">Internet for online play and updates</td></tr>
       </tbody></table></div>
     <div class="rtable plate"><h3><svg aria-hidden="true"><use href="#i-android"/></svg>Android</h3>
-      <table><thead><tr><th></th><th data-i18n="req.col.min">Minimum</th><th data-i18n="req.col.tested">Tested on</th></tr></thead><tbody>
+      <table><thead><tr><td></td><th data-i18n="req.col.min">Minimum</th><th data-i18n="req.col.tested">Tested on</th></tr></thead><tbody>
         <tr><th data-i18n="req.os">System</th><td colspan="2" data-i18n="req.an.os">Android 10 or newer, 64-bit (ARM64)</td></tr>
         <tr><th data-i18n="req.gpu">Graphics</th><td data-i18n="req.an.gpu">Vulkan or OpenGL ES 3</td><td data-i18n="req.an.dev">Xiaomi 14T · realme GT2 Pro</td></tr>
         <tr><th data-i18n="req.ram">Memory</th><td><span data-i18n="req.an.ram">6 GB</span><span class="est" data-i18n="req.est">estimate</span></td><td><span data-i18n="req.an.ram.t">8 GB or more</span></td></tr>
@@ -404,10 +451,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </div></section>
 
 <section id="gallery" style="padding-top:40px"><div class="wrap">
-  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">From the game</span><h2 class="h-display gold-text" data-i18n="gal.title">Screenshots</h2></div>
-  <div class="gallery">
-    <img loading="lazy" decoding="async" width="800" height="425" src="media/shot-city.webp" alt="Screenshot from Karmi" data-i18n-alt="alt.shot"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-battle.webp" alt="Screenshot from Karmi" data-i18n-alt="alt.shot"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-citadel.webp" alt="Screenshot from Karmi" data-i18n-alt="alt.shot">
-    <img loading="lazy" decoding="async" width="800" height="425" src="media/shot-manibo.webp" alt="Screenshot from Karmi" data-i18n-alt="alt.shot"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-arena.webp" alt="Screenshot from Karmi" data-i18n-alt="alt.shot"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-coast.webp" alt="Screenshot from Karmi" data-i18n-alt="alt.shot">
+  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">From the game</span><h2 class="h-display gold-text" id="gal-h" data-i18n="gal.title">Screenshots</h2></div>
+  <div class="gallery" role="region" tabindex="0" aria-labelledby="gal-h">
+    <img loading="lazy" decoding="async" width="800" height="425" src="media/shot-city.webp" alt="A city with blue roofs and a castle, seen from above" data-i18n-alt="alt.city"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-battle.webp" alt="Barbarian warriors with swords and shields charging into battle" data-i18n-alt="alt.battle"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-citadel.webp" alt="An army in front of a fortress gate under attack" data-i18n-alt="alt.citadel">
+    <img loading="lazy" decoding="async" width="800" height="425" src="media/shot-manibo.webp" alt="Warriors with round shields in front of a village" data-i18n-alt="alt.manibo"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-arena.webp" alt="Two armies clash in the arena" data-i18n-alt="alt.arena"><img loading="lazy" decoding="async" width="800" height="425" src="media/shot-coast.webp" alt="A river flowing under a stone bridge, with mountains behind" data-i18n-alt="alt.coast">
   </div>
 </div></section>
 
@@ -420,16 +467,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
   </div>
   <div class="help plate"><div><h3 data-i18n="help.title">Need help installing?</h3><p data-i18n="help.d">Game won't open, antivirus blocks it, or the phone won't install? Ask us on Discord.</p></div><a class="gbtn sm" href="#community" data-link="discord"><svg class="i" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="com.discord">Discord</span></a></div>
 </div></section>
+</main>
 
 <footer><div class="wrap">
   <div class="fgrid">
     <div><a class="brand" href="#top"><img src="media/icon.webp" alt=""><span data-i18n="hero.title">KARMI</span></a><p style="margin-top:12px;max-width:300px" data-i18n="hero.tag">Command your hero. Conquer the land.</p><p style="margin-top:6px;font-size:13px;color:var(--dim)" data-i18n="foot.free">Karmi is free to play.</p></div>
-    <div><h4 data-i18n="foot.play">Play</h4><ul><li><a data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=en" data-i18n="foot.pc">Download for Windows</a></li><li><a data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=en" data-i18n="foot.android">Download for Android</a></li><li><a href="#install" data-i18n="foot.install">Install help</a></li></ul></div>
-    <div><h4 data-i18n="foot.game">The game</h4><ul><li><a href="#world" data-i18n="foot.world">World</a></li><li><a href="#story" data-i18n="foot.trailer">Story</a></li><li><a href="#reqs" data-i18n="foot.reqs">Requirements</a></li></ul></div>
-    <div><h4 data-i18n="foot.comm">Community</h4><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li></ul></div>
+    <div><h2 class="fh" data-i18n="foot.play">Play</h2><ul><li><a data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=en" data-i18n="foot.pc">Download for Windows</a></li><li><a data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=en" data-i18n="foot.android">Download for Android</a></li><li><a href="#install" data-i18n="foot.install">Install help</a></li></ul></div>
+    <div><h2 class="fh" data-i18n="foot.game">The game</h2><ul><li><a href="#world" data-i18n="foot.world">World</a></li><li><a href="#story" data-i18n="foot.trailer">Story</a></li><li><a href="#reqs" data-i18n="foot.reqs">Requirements</a></li><li><a href="en/accessibility.html" data-a11y-page data-i18n="foot.a11y">Accessibility statement</a></li></ul></div>
+    <div><h2 class="fh" data-i18n="foot.comm">Community</h2><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li></ul></div>
   </div>
   <div class="fbot"><span data-i18n="foot.copy">© 2026 Karmi · an independent game</span><span><span data-i18n="ver.label">Version</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26112721</span></span></div>
 </div></footer>
+<div class="a11yw" data-a11y>
+  <button type="button" data-a11y-open aria-expanded="false" aria-controls="a11yp" data-i18n-aria="a11y.btn" aria-label="Accessibility"><svg aria-hidden="true"><use href="#i-access"/></svg></button>
+  <div class="a11yp" id="a11yp" role="group" aria-labelledby="a11yp-h" hidden>
+    <h2 id="a11yp-h" data-i18n="a11y.menu">Accessibility options</h2>
+    <button type="button" class="x" data-a11y-close data-i18n-aria="a11y.close" aria-label="Close">&times;</button>
+    <div class="row">
+      <button type="button" data-a11y-zoom="1" data-i18n="a11y.bigger">Larger text</button><button type="button" data-a11y-zoom="-1" data-i18n="a11y.smaller">Smaller text</button>
+      <button type="button" data-a11y-opt="contrast" aria-pressed="false" data-i18n="a11y.contrast">High contrast</button><button type="button" data-a11y-opt="links" aria-pressed="false" data-i18n="a11y.links">Underline links</button>
+      <button type="button" data-a11y-opt="font" aria-pressed="false" data-i18n="a11y.font">Readable font</button><button type="button" data-a11y-opt="still" aria-pressed="false" data-i18n="a11y.motion">Stop animations</button>
+      <button type="button" data-a11y-reset data-i18n="a11y.reset">Reset</button><a href="en/accessibility.html" data-a11y-page data-i18n="foot.a11y">Accessibility statement</a>
+    </div>
+  </div>
+</div>
 <script src="js/site.js"></script>
 </body>
 </html>
