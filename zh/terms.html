@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用条款 — Karmi</title>
+<meta name="description" content="使用条款 · Karmi · Karmi Game">
+<link rel="canonical" href="https://eccbaby-ux.github.io/karmi/zh/terms.html">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#110b07; --bg2:#1a110b; --wood:#24170e; --wood2:#2f1e12;
+  --gold:#d8b25a; --gold-hi:#f6e09a; --gold-dk:#7d5f25;
+  --ink:#f0e5cc; --muted:#b8a582; --dim:#7f6f55;
+  --line:rgba(216,178,90,.25);
+  --display:"Cinzel",serif; --body:"Heebo",system-ui,sans-serif;
+}
+html[lang="he"]{--display:"Suez One",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  font:18px/1.7 var(--body);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 50% -80px,rgba(216,178,90,.08),transparent 60%),
+    var(--bg);
+}
+a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--gold-hi)}
+.skip{
+  position:absolute;inset-inline-start:-999px;top:0;
+  background:var(--wood);color:var(--gold-hi);padding:8px 14px;z-index:100
+}
+.skip:focus{inset-inline-start:12px;top:12px}
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,rgba(12,8,5,.94),rgba(12,8,5,.82));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:820px;margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--display);font-size:22px;color:var(--gold-hi);
+  text-decoration:none;letter-spacing:.02em
+}
+.brand img{
+  width:40px;height:40px;border-radius:50%;
+  box-shadow:0 0 0 2px var(--gold),0 0 0 4px #1a0f08,0 0 0 5px var(--gold-dk)
+}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--gold-hi)}
+.langswitch{display:flex;border:1px solid var(--gold-dk);border-radius:999px;overflow:hidden}
+.langswitch a{
+  padding:4px 12px;font:600 13px var(--body);color:var(--gold);
+  text-decoration:none
+}
+.langswitch a[aria-current="page"]{background:rgba(216,178,90,.16);color:var(--gold-hi)}
+.langswitch a:hover{color:var(--gold-hi);background:rgba(216,178,90,.1)}
+.wrap{max-width:820px;margin:0 auto;padding:36px 22px 72px}
+header.hero{text-align:center;margin-bottom:36px}
+.kicker{
+  display:inline-block;color:var(--gold);font-weight:700;
+  letter-spacing:.12em;font-size:13px;text-transform:uppercase
+}
+h1{
+  font:400 clamp(32px,6vw,48px)/1.15 var(--display);
+  color:var(--gold-hi);margin:10px 0 8px
+}
+.sub{margin:0;color:var(--muted);font-size:18px}
+.meta{
+  margin:18px auto 0;max-width:560px;color:var(--dim);font-size:15px
+}
+.ornament{
+  width:min(280px,70%);height:14px;margin:18px auto 0;
+  border-top:1px solid var(--gold-dk);
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  background-size:100% 1px;background-repeat:no-repeat;background-position:center
+}
+.toc{
+  background:rgba(36,23,14,.75);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 22px 10px;
+  margin:0 0 32px
+}
+.toc h2{font:400 20px var(--display);color:var(--gold-hi);margin:0 0 10px}
+.toc ol{margin:0;padding-inline-start:1.3em}
+.toc li{margin:0 0 8px;color:var(--muted);font-size:15.5px}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--gold-hi)}
+section{
+  background:rgba(26,17,11,.55);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px 24px 8px;
+  margin:0 0 18px
+}
+h2{
+  font:400 26px var(--display);color:var(--gold-hi);
+  margin:0 0 12px;line-height:1.25
+}
+h3{font:700 17px var(--body);color:var(--gold);margin:18px 0 8px}
+p,li{color:var(--ink)}
+ul,ol{padding-inline-start:1.25em}
+li{margin:0 0 8px}
+.none-list{list-style:none;padding:0}
+.none-list li{
+  margin:0 0 8px;padding:8px 12px;
+  background:rgba(16,10,6,.45);border-radius:8px;
+  border-inline-start:3px solid var(--gold-dk)
+}
+.vendor{
+  list-style:none;padding:0
+}
+.vendor li{
+  margin:0 0 14px;padding:12px 14px;
+  background:rgba(16,10,6,.45);border-radius:8px;
+  border:1px solid rgba(216,178,90,.18)
+}
+.vendor strong{color:var(--gold-hi)}
+.email{
+  display:inline-block;direction:ltr;
+  font:700 16px ui-monospace,Menlo,Consolas,monospace;
+  color:var(--gold-hi);
+  background:rgba(216,178,90,.1);
+  border:1px dashed var(--gold-dk);
+  border-radius:6px;
+  padding:1px 8px;
+  unicode-bidi:isolate
+}
+footer{
+  border-top:1px solid var(--line);
+  background:#0c0805;
+  color:var(--muted);
+  font-size:14.5px;
+  padding:28px 22px 36px;
+  text-align:center
+}
+footer a{color:var(--gold)}
+@media (max-width:560px){
+  body{font-size:17px}
+  section{padding:18px 16px 6px}
+  .nav-inner{padding:10px 14px}
+}
+
+
+.flangs{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:13.5px}
+.flangs a[aria-current=page]{color:var(--gold-hi);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<nav class="nav" aria-label="Karmi">
+  <div class="nav-inner">
+    <a class="brand" href="./"><img src="../media/icon.webp" alt="">KARMI</a>
+    <div class="nav-links">
+      <a href="./">游戏网站</a>
+      <a href="privacy.html">隐私</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap" id="content">
+  <header class="hero">
+    <div class="kicker">使用条款</div>
+    <h1>Karmi</h1>
+    <p class="sub">一款免费的奇幻策略游戏</p>
+    <p class="meta">生效日期：2026年12月16日</p>
+    <div class="ornament" aria-hidden="true"></div>
+  </header>
+  <p>以下是游玩卡尔米和使用其官方网站的条款。简而言之：游戏免费，公平游玩，聊天时友善待人，不要出售或篡改游戏。</p>
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">目录</h2>
+    <ol>
+<li><a href="#accept">接受本条款</a></li>
+<li><a href="#game">游戏</a></li>
+<li><a href="#licence">您的游玩许可</a></li>
+<li><a href="#restrictions">禁止事项</a></li>
+<li><a href="#conduct">在线游戏与聊天</a></li>
+<li><a href="#accounts">账号与名称</a></li>
+<li><a href="#ip">所有权</a></li>
+<li><a href="#updates">更新与可用性</a></li>
+<li><a href="#warranty">不作保证</a></li>
+<li><a href="#liability">责任限制</a></li>
+<li><a href="#privacy">隐私</a></li>
+<li><a href="#changes">本条款的变更</a></li>
+<li><a href="#contact">联系方式</a></li>
+    </ol>
+  </nav>
+<section id="accept">
+<h2>接受本条款</h2>
+<p>本使用条款适用于游戏卡尔米及其官方网站 <a href="https://eccbaby-ux.github.io/karmi/">https://eccbaby-ux.github.io/karmi/</a>。下载、安装或游玩游戏，或使用网站，即表示您同意本条款。如果您不同意，请不要使用游戏或网站。</p>
+</section>
+<section id="game">
+<h2>游戏</h2>
+<p>卡尔米是由 Karmi Game 制作的一款适用于 Windows 和 Android 的免费奇幻策略游戏。游戏免费提供：没有广告，没有应用内购买，也没有支付。官方下载渠道为官方网站及其下载链接。</p>
+</section>
+<section id="licence">
+<h2>您的游玩许可</h2>
+<p>Karmi Game 授予您个人的、非独占的、不可转让且可撤销的许可，允许您为自己的非商业用途下载、安装和游玩游戏。</p><p>您可以直播、录制游戏，并发布游戏的视频、截图和评测，包括在通过广告获利的频道上发布，前提是您不得暗示 Karmi Game 为您背书。</p>
+</section>
+<section id="restrictions">
+<h2>禁止事项</h2>
+<p>您不得：</p><ul><li>出售、出租游戏，或就游戏或游戏的访问权限收取费用；</li><li>发布游戏的修改版本，或将游戏冒充为您自己的作品；</li><li>在在线游戏中使用作弊程序、机器人、漏洞利用或游戏的修改版本；</li><li>攻击、使游戏的在线服务过载，或试图未经授权访问游戏的在线服务或其他玩家的设备；</li><li>为作弊或损害其他玩家而对游戏进行逆向工程，但法律明确允许的除外。</li></ul>
+</section>
+<section id="conduct">
+<h2>在线游戏与聊天</h2>
+<p>在线游戏包括公共大厅、文字聊天和可选的语音聊天。在线游玩时，请：</p><ul><li>不要骚扰、威胁、侮辱或冒充其他玩家；</li><li>不要发布仇恨、色情、暴力或违法内容；</li><li>不要发送垃圾信息、打广告或分享他人的个人信息。</li></ul><p>Karmi Game 可以封禁或移除违反这些规则的玩家、名称或消息，并可限制访问在线游戏以保护其他玩家。</p>
+</section>
+<section id="accounts">
+<h2>账号与名称</h2>
+<p>登录是可选的，通过 Unity Player Accounts 提供。您须对自己选择的显示名称以及在聊天中所写的内容负责。显示名称不得带有冒犯性，也不得冒充他人。Karmi Game 可以更改或移除违反本条款的名称。</p>
+</section>
+<section id="ip">
+<h2>所有权</h2>
+<p>游戏，包括其代码、美术、角色、故事、音乐和声音，归 Karmi Game 或其许可方所有。第三方素材按其各自的许可使用，其署名见于游戏中。本条款不授予您对游戏的任何所有权。</p>
+</section>
+<section id="updates">
+<h2>更新与可用性</h2>
+<p>游戏可能自动更新，新版本可能增加、更改或移除功能。匹配、大厅、好友和语音聊天等在线服务依赖外部提供商，可能随时被更改、中断或停止。可能需要更新才能继续在线游玩。</p>
+</section>
+<section id="warranty">
+<h2>不作保证</h2>
+<p>在法律允许的范围内，游戏和网站按“现状”和“可用”的状态免费提供，不附带任何形式的保证。Karmi Game 不承诺游戏没有错误、兼容所有设备或始终可用。</p>
+</section>
+<section id="liability">
+<h2>责任限制</h2>
+<p>在法律允许的范围内，对于因使用或无法使用游戏或网站而产生的任何间接、附带或后果性损害，或任何数据、游戏存档或进度的丢失，Karmi Game 概不负责。本条款中的任何内容均不限制您依据适用于您的法律所享有且不可放弃的权利。</p>
+</section>
+<section id="privacy">
+<h2>隐私</h2>
+<p>游戏和网站如何处理信息，请见<a href="privacy.html">隐私政策</a>。</p>
+</section>
+<section id="changes">
+<h2>本条款的变更</h2>
+<p>Karmi Game 可能会不时更新本条款。当前版本及其生效日期始终发布在本页面上。如果您在变更后继续使用游戏，即表示您接受更新后的条款。</p>
+</section>
+<section id="contact">
+<h2>联系方式</h2>
+<p>如对本条款有疑问，请联系：<span class="email">ezkyjakp@mail.grokbot.com</span></p>
+</section>
+</main>
+<footer>
+  <p>Karmi · Karmi Game · <a href="privacy.html">隐私</a> · <a href="terms.html">使用条款</a> · <a href="./">游戏网站</a></p>
+  <nav class="flangs" aria-label="语言"><a href="../en/terms.html" lang="en" hreflang="en">English</a> <a href="../zh/terms.html" lang="zh" hreflang="zh" aria-current="page">简体中文</a> <a href="../es/terms.html" lang="es" hreflang="es">Español</a> <a href="../ar/terms.html" lang="ar" hreflang="ar">العربية</a> <a href="../fr/terms.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/terms.html" lang="pt" hreflang="pt">Português</a> <a href="../ru/terms.html" lang="ru" hreflang="ru">Русский</a> <a href="../de/terms.html" lang="de" hreflang="de">Deutsch</a> <a href="../ja/terms.html" lang="ja" hreflang="ja">日本語</a> <a href="../pl/terms.html" lang="pl" hreflang="pl">Polski</a> <a href="../he/terms.html" lang="he" hreflang="he">עברית</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad — Karmi</title>
+<meta name="description" content="Política de privacidad · Karmi · Karmi Game">
+<link rel="canonical" href="https://eccbaby-ux.github.io/karmi/es/privacy.html">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#110b07; --bg2:#1a110b; --wood:#24170e; --wood2:#2f1e12;
+  --gold:#d8b25a; --gold-hi:#f6e09a; --gold-dk:#7d5f25;
+  --ink:#f0e5cc; --muted:#b8a582; --dim:#7f6f55;
+  --line:rgba(216,178,90,.25);
+  --display:"Cinzel",serif; --body:"Heebo",system-ui,sans-serif;
+}
+html[lang="he"]{--display:"Suez One",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  font:18px/1.7 var(--body);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 50% -80px,rgba(216,178,90,.08),transparent 60%),
+    var(--bg);
+}
+a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--gold-hi)}
+.skip{
+  position:absolute;inset-inline-start:-999px;top:0;
+  background:var(--wood);color:var(--gold-hi);padding:8px 14px;z-index:100
+}
+.skip:focus{inset-inline-start:12px;top:12px}
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,rgba(12,8,5,.94),rgba(12,8,5,.82));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:820px;margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--display);font-size:22px;color:var(--gold-hi);
+  text-decoration:none;letter-spacing:.02em
+}
+.brand img{
+  width:40px;height:40px;border-radius:50%;
+  box-shadow:0 0 0 2px var(--gold),0 0 0 4px #1a0f08,0 0 0 5px var(--gold-dk)
+}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--gold-hi)}
+.langswitch{display:flex;border:1px solid var(--gold-dk);border-radius:999px;overflow:hidden}
+.langswitch a{
+  padding:4px 12px;font:600 13px var(--body);color:var(--gold);
+  text-decoration:none
+}
+.langswitch a[aria-current="page"]{background:rgba(216,178,90,.16);color:var(--gold-hi)}
+.langswitch a:hover{color:var(--gold-hi);background:rgba(216,178,90,.1)}
+.wrap{max-width:820px;margin:0 auto;padding:36px 22px 72px}
+header.hero{text-align:center;margin-bottom:36px}
+.kicker{
+  display:inline-block;color:var(--gold);font-weight:700;
+  letter-spacing:.12em;font-size:13px;text-transform:uppercase
+}
+h1{
+  font:400 clamp(32px,6vw,48px)/1.15 var(--display);
+  color:var(--gold-hi);margin:10px 0 8px
+}
+.sub{margin:0;color:var(--muted);font-size:18px}
+.meta{
+  margin:18px auto 0;max-width:560px;color:var(--dim);font-size:15px
+}
+.ornament{
+  width:min(280px,70%);height:14px;margin:18px auto 0;
+  border-top:1px solid var(--gold-dk);
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  background-size:100% 1px;background-repeat:no-repeat;background-position:center
+}
+.toc{
+  background:rgba(36,23,14,.75);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 22px 10px;
+  margin:0 0 32px
+}
+.toc h2{font:400 20px var(--display);color:var(--gold-hi);margin:0 0 10px}
+.toc ol{margin:0;padding-inline-start:1.3em}
+.toc li{margin:0 0 8px;color:var(--muted);font-size:15.5px}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--gold-hi)}
+section{
+  background:rgba(26,17,11,.55);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px 24px 8px;
+  margin:0 0 18px
+}
+h2{
+  font:400 26px var(--display);color:var(--gold-hi);
+  margin:0 0 12px;line-height:1.25
+}
+h3{font:700 17px var(--body);color:var(--gold);margin:18px 0 8px}
+p,li{color:var(--ink)}
+ul,ol{padding-inline-start:1.25em}
+li{margin:0 0 8px}
+.none-list{list-style:none;padding:0}
+.none-list li{
+  margin:0 0 8px;padding:8px 12px;
+  background:rgba(16,10,6,.45);border-radius:8px;
+  border-inline-start:3px solid var(--gold-dk)
+}
+.vendor{
+  list-style:none;padding:0
+}
+.vendor li{
+  margin:0 0 14px;padding:12px 14px;
+  background:rgba(16,10,6,.45);border-radius:8px;
+  border:1px solid rgba(216,178,90,.18)
+}
+.vendor strong{color:var(--gold-hi)}
+.email{
+  display:inline-block;direction:ltr;
+  font:700 16px ui-monospace,Menlo,Consolas,monospace;
+  color:var(--gold-hi);
+  background:rgba(216,178,90,.1);
+  border:1px dashed var(--gold-dk);
+  border-radius:6px;
+  padding:1px 8px;
+  unicode-bidi:isolate
+}
+footer{
+  border-top:1px solid var(--line);
+  background:#0c0805;
+  color:var(--muted);
+  font-size:14.5px;
+  padding:28px 22px 36px;
+  text-align:center
+}
+footer a{color:var(--gold)}
+@media (max-width:560px){
+  body{font-size:17px}
+  section{padding:18px 16px 6px}
+  .nav-inner{padding:10px 14px}
+}
+
+
+.flangs{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:13.5px}
+.flangs a[aria-current=page]{color:var(--gold-hi);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+<nav class="nav" aria-label="Karmi">
+  <div class="nav-inner">
+    <a class="brand" href="./"><img src="../media/icon.webp" alt="">KARMI</a>
+    <div class="nav-links">
+      <a href="./">Sitio web del juego</a>
+      <a href="terms.html">Términos de uso</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap" id="content">
+  <header class="hero">
+    <div class="kicker">Política de privacidad</div>
+    <h1>Karmi</h1>
+    <p class="sub">Un juego de estrategia de fantasía gratuito</p>
+    <p class="meta">Fecha de entrada en vigor: 30 de noviembre de 2026</p>
+    <div class="ornament" aria-hidden="true"></div>
+  </header>
+  <p>Esta política de privacidad describe lo que hacen en la práctica el juego Karmi (Attack Of Barbarians) y su sitio web oficial en <a href="https://eccbaby-ux.github.io/karmi/">https://eccbaby-ux.github.io/karmi/</a> (GitHub Pages, repositorio eccbaby-ux/karmi). El desarrollador es Karmi Game.</p>
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Contenido</h2>
+    <ol>
+<li><a href="#not-included">Lo que el juego no incluye</a></li>
+<li><a href="#analytics">Analítica (Unity Analytics)</a></li>
+<li><a href="#online">Juego en línea (Unity Multiplayer Sessions + Relay)</a></li>
+<li><a href="#account">Cuenta y amigos (opcional)</a></li>
+<li><a href="#voice">Chat de voz (Vivox de Unity)</a></li>
+<li><a href="#updates">Actualizaciones automáticas</a></li>
+<li><a href="#device">Datos que se guardan solo en el dispositivo</a></li>
+<li><a href="#website">El sitio web</a></li>
+<li><a href="#counter">Contador de descargas (Cloudflare)</a></li>
+<li><a href="#providers">Proveedores de servicios</a></li>
+<li><a href="#children">Menores y edad</a></li>
+<li><a href="#rights">Retirada del consentimiento y solicitud de eliminación</a></li>
+<li><a href="#contact">Contacto</a></li>
+    </ol>
+  </nav>
+<section id="not-included">
+<h2>Lo que el juego no incluye</h2>
+<p>El juego no incluye:</p><ul class="none-list"><li>Publicidad</li><li>Compras dentro de la aplicación</li><li>Pagos</li><li>Venta de información</li><li>Ubicación GPS</li></ul>
+</section>
+<section id="analytics">
+<h2>Analítica (Unity Analytics)</h2>
+<p>La analítica se usa solo con consentimiento. A cada jugador se le pregunta una vez si acepta. El consentimiento se puede cambiar en cualquier momento mediante el enlace «Privacidad» de la pantalla de selección.</p><ul><li>Si el jugador no acepta, no se envía nada.</li><li>Si el jugador acepta, se envía lo siguiente: un identificador anónimo de la instalación; datos habituales de Unity sobre el dispositivo y el sistema operativo; y eventos del juego (inicio y fin de una partida, etapas del tutorial y uso del lobby).</li></ul>
+</section>
+<section id="online">
+<h2>Juego en línea (Unity Multiplayer Sessions + Relay)</h2>
+<p>El tráfico del juego en línea pasa por servidores de Unity, que ven las direcciones IP para poder conectar a los jugadores. El juego en sí no almacena direcciones IP. Hay un lobby público y un chat de texto dentro de una partida o de un lobby.</p>
+</section>
+<section id="account">
+<h2>Cuenta y amigos (opcional)</h2>
+<p>Los jugadores pueden iniciar sesión de forma opcional mediante Unity Player Accounts. Esto implica un nombre visible elegido por el jugador, una lista de amigos y solicitudes de amistad, y un código de amigo almacenado en Unity Cloud Save.</p>
+</section>
+<section id="voice">
+<h2>Chat de voz (Vivox de Unity)</h2>
+<p>El chat de voz está desactivado por defecto. Solo se activa si el jugador lo habilita y requiere permiso de micrófono. La voz se transmite en tiempo real a los jugadores de la misma partida. El juego no graba ni almacena la voz.</p>
+</section>
+<section id="updates">
+<h2>Actualizaciones automáticas</h2>
+<p>El juego descarga de GitHub el archivo de versión y las actualizaciones.</p>
+</section>
+<section id="device">
+<h2>Datos que se guardan solo en el dispositivo</h2>
+<p>Los ajustes, el idioma y la partida guardada se conservan únicamente en el dispositivo.</p>
+</section>
+<section id="website">
+<h2>El sitio web</h2>
+<p>El sitio web está alojado en GitHub Pages. Las fuentes se cargan desde Google Fonts. El navegador se conecta a GitHub para comprobar el número de versión. El navegador guarda el idioma que se ha seleccionado. No hay cookies de seguimiento.</p>
+</section>
+<section id="counter">
+<h2>Contador de descargas (Cloudflare)</h2>
+<p>El contador de descargas cuenta cada descarga por país, idioma del sitio web, plataforma y momento. No almacena direcciones IP y no cuenta bots ni vistas previas.</p>
+</section>
+<section id="providers">
+<h2>Proveedores de servicios</h2>
+<p>Se usan los siguientes proveedores para las prácticas descritas en esta política. Cada uno tiene su propia política de privacidad:</p><ul class="vendor"><li><strong>Unity</strong> — analítica, juego en línea, cuentas, amigos y Vivox. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a></li><li><strong>GitHub</strong> — alojamiento del sitio web (GitHub Pages), comprobación de versión y actualizaciones automáticas. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a></li><li><strong>Cloudflare</strong> — el contador de descargas. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></li><li><strong>Google Fonts</strong> — fuentes del sitio web. <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy information</a></li></ul>
+</section>
+<section id="children">
+<h2>Menores y edad</h2>
+<p>Esta política describe las prácticas del juego y del sitio web. No establece una edad mínima para jugar ni para usar el sitio web, y no afirma nada sobre su idoneidad para ningún grupo de edad. Las preguntas sobre el uso del juego o del sitio web por parte de un menor se pueden enviar a <span class="email">ezkyjakp@mail.grokbot.com</span>.</p>
+</section>
+<section id="rights">
+<h2>Retirada del consentimiento y solicitud de eliminación</h2>
+<p>El consentimiento para la analítica se puede cambiar en cualquier momento mediante el enlace «Privacidad» de la pantalla de selección del juego. Si no aceptas, no se envía nada para la analítica.</p><p>Para retirar el consentimiento o solicitar la eliminación de datos, usa el enlace «Privacidad» del juego en la pantalla de selección y/o escribe a <span class="email">ezkyjakp@mail.grokbot.com</span>.</p>
+</section>
+<section id="contact">
+<h2>Contacto</h2>
+<p>Para preguntas sobre esta política, escribe a: <span class="email">ezkyjakp@mail.grokbot.com</span></p><p>Desarrollador: Karmi Game<br>Sitio web oficial: <a href="https://eccbaby-ux.github.io/karmi/">https://eccbaby-ux.github.io/karmi/</a></p>
+</section>
+</main>
+<footer>
+  <p>Karmi · Karmi Game · <a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos de uso</a> · <a href="./">Sitio web del juego</a></p>
+  <nav class="flangs" aria-label="Idiomas"><a href="../en/privacy.html" lang="en" hreflang="en">English</a> <a href="../zh/privacy.html" lang="zh" hreflang="zh">简体中文</a> <a href="../es/privacy.html" lang="es" hreflang="es" aria-current="page">Español</a> <a href="../ar/privacy.html" lang="ar" hreflang="ar">العربية</a> <a href="../fr/privacy.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/privacy.html" lang="pt" hreflang="pt">Português</a> <a href="../ru/privacy.html" lang="ru" hreflang="ru">Русский</a> <a href="../de/privacy.html" lang="de" hreflang="de">Deutsch</a> <a href="../ja/privacy.html" lang="ja" hreflang="ja">日本語</a> <a href="../pl/privacy.html" lang="pl" hreflang="pl">Polski</a> <a href="../he/privacy.html" lang="he" hreflang="he">עברית</a></nav>
+</footer>
+</body>
+</html>

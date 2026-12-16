@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutzungsbedingungen — Karmi</title>
+<meta name="description" content="Nutzungsbedingungen · Karmi · Karmi Game">
+<link rel="canonical" href="https://eccbaby-ux.github.io/karmi/de/terms.html">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#110b07; --bg2:#1a110b; --wood:#24170e; --wood2:#2f1e12;
+  --gold:#d8b25a; --gold-hi:#f6e09a; --gold-dk:#7d5f25;
+  --ink:#f0e5cc; --muted:#b8a582; --dim:#7f6f55;
+  --line:rgba(216,178,90,.25);
+  --display:"Cinzel",serif; --body:"Heebo",system-ui,sans-serif;
+}
+html[lang="he"]{--display:"Suez One",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  font:18px/1.7 var(--body);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 50% -80px,rgba(216,178,90,.08),transparent 60%),
+    var(--bg);
+}
+a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--gold-hi)}
+.skip{
+  position:absolute;inset-inline-start:-999px;top:0;
+  background:var(--wood);color:var(--gold-hi);padding:8px 14px;z-index:100
+}
+.skip:focus{inset-inline-start:12px;top:12px}
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,rgba(12,8,5,.94),rgba(12,8,5,.82));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:820px;margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--display);font-size:22px;color:var(--gold-hi);
+  text-decoration:none;letter-spacing:.02em
+}
+.brand img{
+  width:40px;height:40px;border-radius:50%;
+  box-shadow:0 0 0 2px var(--gold),0 0 0 4px #1a0f08,0 0 0 5px var(--gold-dk)
+}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--gold-hi)}
+.langswitch{display:flex;border:1px solid var(--gold-dk);border-radius:999px;overflow:hidden}
+.langswitch a{
+  padding:4px 12px;font:600 13px var(--body);color:var(--gold);
+  text-decoration:none
+}
+.langswitch a[aria-current="page"]{background:rgba(216,178,90,.16);color:var(--gold-hi)}
+.langswitch a:hover{color:var(--gold-hi);background:rgba(216,178,90,.1)}
+.wrap{max-width:820px;margin:0 auto;padding:36px 22px 72px}
+header.hero{text-align:center;margin-bottom:36px}
+.kicker{
+  display:inline-block;color:var(--gold);font-weight:700;
+  letter-spacing:.12em;font-size:13px;text-transform:uppercase
+}
+h1{
+  font:400 clamp(32px,6vw,48px)/1.15 var(--display);
+  color:var(--gold-hi);margin:10px 0 8px
+}
+.sub{margin:0;color:var(--muted);font-size:18px}
+.meta{
+  margin:18px auto 0;max-width:560px;color:var(--dim);font-size:15px
+}
+.ornament{
+  width:min(280px,70%);height:14px;margin:18px auto 0;
+  border-top:1px solid var(--gold-dk);
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  background-size:100% 1px;background-repeat:no-repeat;background-position:center
+}
+.toc{
+  background:rgba(36,23,14,.75);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 22px 10px;
+  margin:0 0 32px
+}
+.toc h2{font:400 20px var(--display);color:var(--gold-hi);margin:0 0 10px}
+.toc ol{margin:0;padding-inline-start:1.3em}
+.toc li{margin:0 0 8px;color:var(--muted);font-size:15.5px}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--gold-hi)}
+section{
+  background:rgba(26,17,11,.55);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px 24px 8px;
+  margin:0 0 18px
+}
+h2{
+  font:400 26px var(--display);color:var(--gold-hi);
+  margin:0 0 12px;line-height:1.25
+}
+h3{font:700 17px var(--body);color:var(--gold);margin:18px 0 8px}
+p,li{color:var(--ink)}
+ul,ol{padding-inline-start:1.25em}
+li{margin:0 0 8px}
+.none-list{list-style:none;padding:0}
+.none-list li{
+  margin:0 0 8px;padding:8px 12px;
+  background:rgba(16,10,6,.45);border-radius:8px;
+  border-inline-start:3px solid var(--gold-dk)
+}
+.vendor{
+  list-style:none;padding:0
+}
+.vendor li{
+  margin:0 0 14px;padding:12px 14px;
+  background:rgba(16,10,6,.45);border-radius:8px;
+  border:1px solid rgba(216,178,90,.18)
+}
+.vendor strong{color:var(--gold-hi)}
+.email{
+  display:inline-block;direction:ltr;
+  font:700 16px ui-monospace,Menlo,Consolas,monospace;
+  color:var(--gold-hi);
+  background:rgba(216,178,90,.1);
+  border:1px dashed var(--gold-dk);
+  border-radius:6px;
+  padding:1px 8px;
+  unicode-bidi:isolate
+}
+footer{
+  border-top:1px solid var(--line);
+  background:#0c0805;
+  color:var(--muted);
+  font-size:14.5px;
+  padding:28px 22px 36px;
+  text-align:center
+}
+footer a{color:var(--gold)}
+@media (max-width:560px){
+  body{font-size:17px}
+  section{padding:18px 16px 6px}
+  .nav-inner{padding:10px 14px}
+}
+
+
+.flangs{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:13.5px}
+.flangs a[aria-current=page]{color:var(--gold-hi);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<nav class="nav" aria-label="Karmi">
+  <div class="nav-inner">
+    <a class="brand" href="./"><img src="../media/icon.webp" alt="">KARMI</a>
+    <div class="nav-links">
+      <a href="./">Website des Spiels</a>
+      <a href="privacy.html">Datenschutz</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap" id="content">
+  <header class="hero">
+    <div class="kicker">Nutzungsbedingungen</div>
+    <h1>Karmi</h1>
+    <p class="sub">Ein kostenloses Fantasy-Strategiespiel</p>
+    <p class="meta">Gültig ab: 16. Dezember 2026</p>
+    <div class="ornament" aria-hidden="true"></div>
+  </header>
+  <p>Dies sind die Bedingungen für das Spielen von Karmi und die Nutzung der offiziellen Website. Kurz gesagt: Das Spiel ist kostenlos, spiel fair, sei freundlich im Chat und verkaufe oder manipuliere das Spiel nicht.</p>
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Inhalt</h2>
+    <ol>
+<li><a href="#accept">Annahme dieser Bedingungen</a></li>
+<li><a href="#game">Das Spiel</a></li>
+<li><a href="#licence">Ihre Lizenz zum Spielen</a></li>
+<li><a href="#restrictions">Was nicht erlaubt ist</a></li>
+<li><a href="#conduct">Online-Spiel und Chat</a></li>
+<li><a href="#accounts">Konten und Namen</a></li>
+<li><a href="#ip">Eigentum</a></li>
+<li><a href="#updates">Updates und Verfügbarkeit</a></li>
+<li><a href="#warranty">Keine Gewährleistung</a></li>
+<li><a href="#liability">Haftungsbeschränkung</a></li>
+<li><a href="#privacy">Datenschutz</a></li>
+<li><a href="#changes">Änderungen dieser Bedingungen</a></li>
+<li><a href="#contact">Kontakt</a></li>
+    </ol>
+  </nav>
+<section id="accept">
+<h2>Annahme dieser Bedingungen</h2>
+<p>Diese Nutzungsbedingungen gelten für das Spiel Karmi und seine offizielle Website <a href="https://eccbaby-ux.github.io/karmi/">https://eccbaby-ux.github.io/karmi/</a>. Indem Sie das Spiel herunterladen, installieren oder spielen oder die Website nutzen, stimmen Sie diesen Bedingungen zu. Wenn Sie nicht einverstanden sind, nutzen Sie das Spiel und die Website bitte nicht.</p>
+</section>
+<section id="game">
+<h2>Das Spiel</h2>
+<p>Karmi ist ein kostenloses Fantasy-Strategiespiel für Windows und Android, entwickelt von Karmi Game. Es wird kostenlos angeboten: Es enthält keine Werbung, keine In-App-Käufe und keine Zahlungen. Die offiziellen Bezugsquellen sind die offizielle Website und ihre Download-Links.</p>
+</section>
+<section id="licence">
+<h2>Ihre Lizenz zum Spielen</h2>
+<p>Karmi Game gewährt Ihnen eine persönliche, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz, das Spiel herunterzuladen, zu installieren und für Ihren eigenen nicht kommerziellen Gebrauch zu spielen.</p><p>Sie dürfen das Spiel streamen, aufzeichnen sowie Videos, Screenshots und Rezensionen dazu veröffentlichen, auch auf Kanälen, die mit Werbung Geld verdienen, solange Sie nicht den Eindruck erwecken, Karmi Game unterstütze Sie.</p>
+</section>
+<section id="restrictions">
+<h2>Was nicht erlaubt ist</h2>
+<p>Sie dürfen nicht:</p><ul><li>das Spiel oder den Zugang dazu verkaufen, vermieten oder dafür Geld verlangen;</li><li>veränderte Kopien des Spiels veröffentlichen oder das Spiel als eigenes Werk ausgeben;</li><li>im Online-Spiel Cheats, Bots, Exploits oder veränderte Versionen des Spiels verwenden;</li><li>die Online-Dienste des Spiels oder die Geräte anderer Spieler angreifen, überlasten oder versuchen, sich unbefugt Zugang zu verschaffen;</li><li>das Spiel zurückentwickeln (Reverse Engineering), um zu betrügen oder anderen Spielern zu schaden, es sei denn, das Gesetz erlaubt dies ausdrücklich.</li></ul>
+</section>
+<section id="conduct">
+<h2>Online-Spiel und Chat</h2>
+<p>Das Online-Spiel umfasst eine öffentliche Lobby, Textchat und optionalen Sprachchat. Wenn Sie online spielen, bitten wir Sie:</p><ul><li>andere Spieler nicht zu belästigen, zu bedrohen, zu beleidigen oder sich als sie auszugeben;</li><li>keine hasserfüllten, sexuellen, gewalttätigen oder illegalen Inhalte zu posten;</li><li>keinen Spam zu senden, keine Werbung zu machen und keine persönlichen Daten anderer Personen weiterzugeben.</li></ul><p>Karmi Game kann Spieler, Namen oder Nachrichten, die gegen diese Regeln verstoßen, sperren oder entfernen und den Zugang zum Online-Spiel einschränken, um andere Spieler zu schützen.</p>
+</section>
+<section id="accounts">
+<h2>Konten und Namen</h2>
+<p>Die Anmeldung ist optional und erfolgt über Unity Player Accounts. Sie sind für den von Ihnen gewählten Anzeigenamen und für das, was Sie im Chat schreiben, verantwortlich. Anzeigenamen dürfen nicht anstößig sein und keine andere Person nachahmen. Karmi Game kann Namen, die gegen diese Bedingungen verstoßen, ändern oder entfernen.</p>
+</section>
+<section id="ip">
+<h2>Eigentum</h2>
+<p>Das Spiel, einschließlich seines Codes, seiner Grafiken, Figuren, Geschichte, Musik und Klänge, gehört Karmi Game oder dessen Lizenzgebern. Materialien Dritter werden unter ihren eigenen Lizenzen verwendet, und ihre Urhebernennungen erscheinen im Spiel. Diese Bedingungen verleihen Ihnen keine Eigentumsrechte am Spiel.</p>
+</section>
+<section id="updates">
+<h2>Updates und Verfügbarkeit</h2>
+<p>Das Spiel kann sich automatisch aktualisieren, und neue Versionen können Funktionen hinzufügen, ändern oder entfernen. Online-Dienste wie Matchmaking, Lobbys, Freunde und Sprachchat hängen von externen Anbietern ab und können jederzeit geändert, unterbrochen oder eingestellt werden. Um weiter online spielen zu können, kann ein Update erforderlich sein.</p>
+</section>
+<section id="warranty">
+<h2>Keine Gewährleistung</h2>
+<p>Das Spiel und die Website werden kostenlos, „wie besehen“ und „wie verfügbar“ bereitgestellt, soweit gesetzlich zulässig ohne Gewährleistung jeglicher Art. Karmi Game verspricht nicht, dass das Spiel fehlerfrei, mit jedem Gerät kompatibel oder jederzeit verfügbar ist.</p>
+</section>
+<section id="liability">
+<h2>Haftungsbeschränkung</h2>
+<p>Soweit gesetzlich zulässig, haftet Karmi Game nicht für mittelbare, zufällige oder Folgeschäden oder für den Verlust von Daten, Spielständen oder Fortschritt, die sich aus der Nutzung oder der Unmöglichkeit der Nutzung des Spiels oder der Website ergeben. Nichts in diesen Bedingungen schränkt Rechte ein, die Ihnen nach den für Sie geltenden Gesetzen zustehen und auf die nicht verzichtet werden kann.</p>
+</section>
+<section id="privacy">
+<h2>Datenschutz</h2>
+<p>Wie das Spiel und die Website mit Informationen umgehen, wird in der <a href="privacy.html">Datenschutzerklärung</a> erläutert.</p>
+</section>
+<section id="changes">
+<h2>Änderungen dieser Bedingungen</h2>
+<p>Karmi Game kann diese Bedingungen von Zeit zu Zeit aktualisieren. Die aktuelle Fassung wird mit ihrem Gültigkeitsdatum stets auf dieser Seite veröffentlicht. Wenn Sie das Spiel nach einer Änderung weiter nutzen, akzeptieren Sie die aktualisierten Bedingungen.</p>
+</section>
+<section id="contact">
+<h2>Kontakt</h2>
+<p>Bei Fragen zu diesen Bedingungen wenden Sie sich an: <span class="email">ezkyjakp@mail.grokbot.com</span></p>
+</section>
+</main>
+<footer>
+  <p>Karmi · Karmi Game · <a href="privacy.html">Datenschutz</a> · <a href="terms.html">Nutzungsbedingungen</a> · <a href="./">Website des Spiels</a></p>
+  <nav class="flangs" aria-label="Sprachen"><a href="../en/terms.html" lang="en" hreflang="en">English</a> <a href="../zh/terms.html" lang="zh" hreflang="zh">简体中文</a> <a href="../es/terms.html" lang="es" hreflang="es">Español</a> <a href="../ar/terms.html" lang="ar" hreflang="ar">العربية</a> <a href="../fr/terms.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/terms.html" lang="pt" hreflang="pt">Português</a> <a href="../ru/terms.html" lang="ru" hreflang="ru">Русский</a> <a href="../de/terms.html" lang="de" hreflang="de" aria-current="page">Deutsch</a> <a href="../ja/terms.html" lang="ja" hreflang="ja">日本語</a> <a href="../pl/terms.html" lang="pl" hreflang="pl">Polski</a> <a href="../he/terms.html" lang="he" hreflang="he">עברית</a></nav>
+</footer>
+</body>
+</html>
