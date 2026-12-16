@@ -83,7 +83,19 @@
   });
 
   // Fixed always-latest links (through the counter): the site never needs editing per release.
-  document.querySelectorAll("[data-dl]").forEach(function (a) { a.href = COUNTER + (a.getAttribute("data-dl") === "pc" ? "pc" : "apk") + "?l=" + lang; });
+  // The channel a visitor came from (hub #15, 2026-12-16): ?src= on the link (also kept by the root page before it
+  // moves to a language), else the name of the outside site that linked here. Kept in this browser for 7 days, only
+  // to pass on to the download counter; no cookie, nothing personal. Downloads work the same with or without it.
+  var SRC = (function () {
+    function clean(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40); }
+    var v = "", m = /[?&]src=([^&#]*)/.exec(location.search);
+    try { if (m) v = clean(decodeURIComponent(m[1])); } catch (e) {}
+    if (!v) try { var r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; if (r && r !== location.hostname) v = clean("ref-" + r); } catch (e) {}
+    if (!v) try { var k = JSON.parse(localStorage.getItem("karmi.src") || "null"); if (k && Date.now() - k.t < 7 * 864e5) return k.v; } catch (e) {}
+    if (v) try { localStorage.setItem("karmi.src", JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
+    return v;
+  })();
+  document.querySelectorAll("[data-dl]").forEach(function (a) { a.href = COUNTER + (a.getAttribute("data-dl") === "pc" ? "pc" : "apk") + "?l=" + lang + (SRC ? "&src=" + encodeURIComponent(SRC) : ""); });
 
   Object.keys(LINKS).forEach(function (k) {
     if (!LINKS[k]) {   // not open yet: says "coming soon" and does nothing
