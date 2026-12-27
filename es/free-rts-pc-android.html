@@ -139,6 +139,10 @@ section{padding:96px 0}
 .shead{text-align:center;margin-bottom:46px}
 .ribbon{display:inline-block;padding:6px 26px;border-style:solid;border-width:0 34px;border-image:url(../media/ui-ribbon.webp) 0 64 fill / 0 34px stretch;color:#fbe9c0;font:700 14px var(--body);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 2px #000}
 .shead h2{font-size:clamp(34px,4.6vw,54px);line-height:1.1;margin-top:14px}
+:is(.shead,.trailer) h2,.help h3{text-wrap:balance}
+:lang(ja) :is(.shead h2,.trailer h2,.help h3){word-break:auto-phrase}
+:lang(zh) :is(.shead h2,.trailer h2,.help h3){word-break:keep-all;overflow-wrap:anywhere}
+.help>div{flex:1 1 320px}
 .shead p{max-width:640px;margin:14px auto 0;color:var(--muted);font-size:17px}
 
 /* download */
@@ -299,6 +303,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   .hero .sub{font-size:16px}
   .cta{flex-direction:column;align-items:stretch;padding-inline:8px}
   .gbtn{min-height:58px;white-space:normal;line-height:1.2;text-align:center}
+  /* download buttons: the text stays on one line inside the art; if a visitor enlarges it, the button grows with it */
+  .gbtn[data-dl]{font-size:clamp(13px,3.9vw,17px);gap:8px;padding:7px 2px;border-width:0 26px;border-image-width:0 26px;text-wrap:balance}
+  .dcard .gbtn{width:100%}
   .dcard .go{min-width:0}
   .verpill{font-size:13px;margin-inline:8px}
   .feats{grid-template-columns:1fr 1fr;gap:0}
@@ -357,14 +364,14 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 <main id="main" tabindex="-1">
 <header class="ghero"><div class="wrap"><span class="kicker">RTS · Juego cruzado</span><h1 class="h-display gold-text">Un RTS gratis para PC y Android, en la misma partida</h1><p class="sub">Uno juega en el ordenador, el otro en el móvil, y los dos luchan por la misma tierra. Gratis, sin anuncios y sin compras dentro del juego.</p><div class="cta">
-    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=es"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Descargar para Windows</span><small><span data-ver="pc">1.21 GB</span> · ZIP</small></span></a>
-    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=es"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Descargar para Android</span><small><span data-ver="apk">832 MB</span> · APK</small></span></a>
+    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=es"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Descargar para Windows</span><small><span data-ver="pc">1,34 GB</span> · ZIP</small></span></a>
+    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=es"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Descargar para Android</span><small><span data-ver="apk">800 MB</span> · APK</small></span></a>
   </div></div></header>
 <section class="gsec"><div class="wrap"><div class="shead"><span class="ribbon">Cómo se juega</span><h2 class="h-display gold-text">PC contra móvil, en tres pasos</h2></div><div class="steps"><div class="step"><div class="num"><span>1</span></div><h3>Instálalo en los dos</h3><p>Un jugador descarga la versión para Windows y el otro la de Android. Es el mismo juego.</p></div><div class="step"><div class="num"><span>2</span></div><h3>Abre una partida online</h3><p>Uno abre la partida y le pasa el código al otro.</p></div><div class="step"><div class="num"><span>3</span></div><h3>Lucha por la tierra</h3><p>Hasta cuatro jugadores. Quien domine más tierra gana.</p></div></div></div></section>
 <section class="gsec"><div class="wrap"><div class="shead"><span class="ribbon">El juego</span><h2 class="h-display gold-text">Qué haces en una partida</h2></div><div class="gtext"><p>Controlas a un héroe directamente y, a la vez, das órdenes a guerreros, guardias y constructores. Cada territorio fortalece a todo el reino, así que atacas, levantas murallas y mantienes la línea.</p><p>Hay cuatro reinos, cada uno con su héroe y sus armas: espada y escudo, martillo del caos, arco y cristal, hacha y armadura.</p></div><div class="gallery"><img loading="lazy" decoding="async" width="800" height="425" src="../media/shot-battle.webp" alt="Guerreros bárbaros con espadas y escudos lanzándose a la batalla" data-i18n-alt="alt.battle"><img loading="lazy" decoding="async" width="800" height="425" src="../media/shot-citadel.webp" alt="Un ejército ante la puerta de una fortaleza bajo ataque" data-i18n-alt="alt.citadel"><img loading="lazy" decoding="async" width="800" height="425" src="../media/shot-arena.webp" alt="Dos ejércitos chocan en la arena" data-i18n-alt="alt.arena"></div></div></section>
 <section class="gsec"><div class="wrap"><div class="shead"><span class="ribbon">Preguntas</span><h2 class="h-display gold-text">Antes de descargar</h2></div><div class="gqa"><div><h3>¿Karmi es gratis de verdad?</h3><p>Sí. No tiene anuncios, compras dentro del juego ni pagos.</p></div><div><h3>¿PC y móvil pueden jugar juntos?</h3><p>Sí. Los jugadores de Windows y Android entran en la misma partida online, hasta cuatro personas.</p></div><div><h3>¿Puedo jugar solo?</h3><p>Sí. Puedes jugar contra bots en cuatro niveles de dificultad.</p></div><div><h3>¿Qué necesito para jugar?</h3><p>En el ordenador: Windows 10 u 11 de 64 bits y una tarjeta gráfica con DirectX 11. En el móvil: Android 10 o superior, de 64 bits.</p></div><div><h3>¿El juego está en español?</h3><p>Sí. El español es uno de los 11 idiomas del juego.</p></div></div><div class="gend"><div class="cta">
-    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=es"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Descargar para Windows</span><small><span data-ver="pc">1.21 GB</span> · ZIP</small></span></a>
-    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=es"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Descargar para Android</span><small><span data-ver="apk">832 MB</span> · APK</small></span></a>
+    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=es"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Descargar para Windows</span><small><span data-ver="pc">1,34 GB</span> · ZIP</small></span></a>
+    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=es"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Descargar para Android</span><small><span data-ver="apk">800 MB</span> · APK</small></span></a>
   </div><p style="margin-top:24px"><a href="./">Más sobre el juego</a></p></div></div></section>
 </main>
 
@@ -375,7 +382,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div><h2 class="fh" data-i18n="foot.game">El juego</h2><ul><li><a href="./#world" data-i18n="foot.world">El mundo</a></li><li><a href="./#story" data-i18n="foot.trailer">Historia</a></li><li><a href="free-rts-pc-android.html">RTS gratis para PC y Android</a></li><li><a href="./#reqs" data-i18n="foot.reqs">Requisitos</a></li><li><a href="accessibility.html" data-a11y-page data-i18n="foot.a11y">Declaración de accesibilidad</a></li></ul></div>
     <div><h2 class="fh" data-i18n="foot.comm">Comunidad</h2><ul><li><a href="./#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="./#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="./#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li></ul></div>
   </div>
-  <div class="fbot"><span data-i18n="foot.copy">© 2026 Karmi · un juego independiente</span><span class="flegal"><a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos de uso</a></span><span><span data-i18n="ver.label">Versión</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26112721</span></span></div>
+  <div class="fbot"><span data-i18n="foot.copy">© 2026 Karmi · un juego independiente</span><span class="flegal"><a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos de uso</a></span><span><span data-i18n="ver.label">Versión</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122705</span></span></div>
 </div></footer>
 <div class="a11yw" data-a11y>
   <button type="button" data-a11y-open aria-expanded="false" aria-controls="a11yp" data-i18n-aria="a11y.btn" aria-label="Accesibilidad"><svg aria-hidden="true"><use href="#i-access"/></svg></button>

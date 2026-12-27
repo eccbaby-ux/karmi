@@ -154,6 +154,10 @@ section{padding:96px 0}
 .shead{text-align:center;margin-bottom:46px}
 .ribbon{display:inline-block;padding:6px 26px;border-style:solid;border-width:0 34px;border-image:url(../media/ui-ribbon.webp) 0 64 fill / 0 34px stretch;color:#fbe9c0;font:700 14px var(--body);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 2px #000}
 .shead h2{font-size:clamp(34px,4.6vw,54px);line-height:1.1;margin-top:14px}
+:is(.shead,.trailer) h2,.help h3{text-wrap:balance}
+:lang(ja) :is(.shead h2,.trailer h2,.help h3){word-break:auto-phrase}
+:lang(zh) :is(.shead h2,.trailer h2,.help h3){word-break:keep-all;overflow-wrap:anywhere}
+.help>div{flex:1 1 320px}
 .shead p{max-width:640px;margin:14px auto 0;color:var(--muted);font-size:17px}
 
 /* download */
@@ -314,6 +318,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   .hero .sub{font-size:16px}
   .cta{flex-direction:column;align-items:stretch;padding-inline:8px}
   .gbtn{min-height:58px;white-space:normal;line-height:1.2;text-align:center}
+  /* download buttons: the text stays on one line inside the art; if a visitor enlarges it, the button grows with it */
+  .gbtn[data-dl]{font-size:clamp(13px,3.9vw,17px);gap:8px;padding:7px 2px;border-width:0 26px;border-image-width:0 26px;text-wrap:balance}
+  .dcard .gbtn{width:100%}
   .dcard .go{min-width:0}
   .verpill{font-size:13px;margin-inline:8px}
   .feats{grid-template-columns:1fr 1fr;gap:0}
@@ -363,10 +370,10 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <div class="fgrid">
     <div><a class="brand" href="./#top"><img src="../media/icon.webp" alt=""><span data-i18n="hero.title">KARMI</span></a><p style="margin-top:12px;max-width:300px" data-i18n="hero.tag">Dirige a tu héroe. Conquista la tierra.</p><p style="margin-top:6px;font-size:13px;color:var(--dim)" data-i18n="foot.free">Karmi es gratis.</p></div>
     <div><h2 class="fh" data-i18n="foot.play">Jugar</h2><ul><li><a data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=es" data-i18n="foot.pc">Descargar para Windows</a></li><li><a data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=es" data-i18n="foot.android">Descargar para Android</a></li><li><a href="./#install" data-i18n="foot.install">Ayuda de instalación</a></li></ul></div>
-    <div><h2 class="fh" data-i18n="foot.game">El juego</h2><ul><li><a href="./#world" data-i18n="foot.world">El mundo</a></li><li><a href="./#story" data-i18n="foot.trailer">Historia</a></li><li><a href="./#reqs" data-i18n="foot.reqs">Requisitos</a></li><li><a href="en/accessibility.html" data-a11y-page data-i18n="foot.a11y">Declaración de accesibilidad</a></li></ul></div>
+    <div><h2 class="fh" data-i18n="foot.game">El juego</h2><ul><li><a href="./#world" data-i18n="foot.world">El mundo</a></li><li><a href="./#story" data-i18n="foot.trailer">Historia</a></li><li><a href="./#reqs" data-i18n="foot.reqs">Requisitos</a></li><li><a href="accessibility.html" data-a11y-page data-i18n="foot.a11y">Declaración de accesibilidad</a></li></ul></div>
     <div><h2 class="fh" data-i18n="foot.comm">Comunidad</h2><ul><li><a href="./#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="./#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="./#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li></ul></div>
   </div>
-  <div class="fbot"><span data-i18n="foot.copy">© 2026 Karmi · un juego independiente</span><span class="flegal"><a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos de uso</a></span><span><span data-i18n="ver.label">Versión</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26112721</span></span></div>
+  <div class="fbot"><span data-i18n="foot.copy">© 2026 Karmi · un juego independiente</span><span class="flegal"><a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos de uso</a></span><span><span data-i18n="ver.label">Versión</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122705</span></span></div>
 </div></footer>
 <div class="a11yw" data-a11y>
   <button type="button" data-a11y-open aria-expanded="false" aria-controls="a11yp" data-i18n-aria="a11y.btn" aria-label="Accesibilidad"><svg aria-hidden="true"><use href="#i-access"/></svg></button>
@@ -377,7 +384,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <button type="button" data-a11y-zoom="1" data-i18n="a11y.bigger">Texto más grande</button><button type="button" data-a11y-zoom="-1" data-i18n="a11y.smaller">Texto más pequeño</button>
       <button type="button" data-a11y-opt="contrast" aria-pressed="false" data-i18n="a11y.contrast">Alto contraste</button><button type="button" data-a11y-opt="links" aria-pressed="false" data-i18n="a11y.links">Subrayar enlaces</button>
       <button type="button" data-a11y-opt="font" aria-pressed="false" data-i18n="a11y.font">Fuente legible</button><button type="button" data-a11y-opt="still" aria-pressed="false" data-i18n="a11y.motion">Detener animaciones</button>
-      <button type="button" data-a11y-reset data-i18n="a11y.reset">Restablecer</button><a href="en/accessibility.html" data-a11y-page data-i18n="foot.a11y">Declaración de accesibilidad</a>
+      <button type="button" data-a11y-reset data-i18n="a11y.reset">Restablecer</button><a href="accessibility.html" data-a11y-page data-i18n="foot.a11y">Declaración de accesibilidad</a>
     </div>
   </div>
 </div>

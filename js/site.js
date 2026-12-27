@@ -9,8 +9,8 @@
   // Downloads go through the download counter (Cloudflare Worker, website/dl-counter): it counts one
   // download by country and page language, keeps no IP, then sends the visitor on to the newest file on GitHub.
   var COUNTER = "https://karmi-dl.dl-counter.workers.dev/";
-  // Baked fallback = release v0.1.0-26112722 (2026-11-27); the live call below replaces it.
-  var REL = { name: "0.1.0", code: "26112722", pc: 1204621378, apk: 831464886, date: "2026-11-27" };
+  // Baked fallback = release v0.1.0-26122705 (2026-12-27); the live call below replaces it.
+  var REL = { name: "0.1.0", code: "26122705", pc: 1337420384, apk: 800483665, date: "2026-12-27" };
 
   // The game's 11 languages, largest by number of speakers first.
   var LANGS = [
@@ -25,6 +25,7 @@
   // The accessibility statement page (<lang>/accessibility.html): the language menu opens the same page in the other language.
   var SUB = document.documentElement.hasAttribute("data-statement") ? "accessibility.html" : "";
   var ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/js\/site\.js(\?.*)?$/, "");
+  document.querySelectorAll("[data-a11y-page]").forEach(function (a) { a.href = ROOT + lang + "/accessibility.html"; });
 
   function size(n) {
     var big = n >= 1e9, v = big ? n / 1e9 : Math.round(n / 1e6);
