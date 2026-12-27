@@ -155,3 +155,80 @@
     verFill();
   }).catch(function () {});
 })();
+
+/* Karmi site: "Call a rival" (invite a friend).
+   1. A card in the community section, in the same style as "Need help installing?".
+   2. One slim bar beside the accessibility button, after a download button is pressed. It never covers the page.
+   Each has one button: the phone's own share menu, or "copy link" where the browser has no share menu.
+   Every invite link carries ?src=friend-<lang>, so the download counter shows how many people came from a friend.
+   Nothing is sent or stored here: the visitor chooses whom to send it to. */
+(function () {
+  var home = document.querySelector("#community .comm"), dl = document.querySelectorAll("[data-dl]");
+  if (!home || !dl.length) return;                       // only on the game page, not on the legal pages
+  var lang = document.documentElement.lang || "en";
+  // t card title · d card text · q bar text · b button · m the message a friend gets · c copy · k copied · x close
+  var T = {
+    en: { t: "Call a rival", d: "Karmi is best against someone you know. Invite a friend, open an online match and give them your code.", q: "Better with a rival you know", b: "Invite a friend", m: "Found a free strategy game called Karmi. PC and phone play in the same match. Download it and play against me:", c: "Copy link", k: "Copied", x: "Close" },
+    zh: { t: "召唤对手", d: "和认识的人对战，Karmi 才最好玩。邀请朋友，开一局联机对战，再把房间代码发过去。", q: "和朋友对战更好玩", b: "邀请朋友", m: "发现一款免费策略游戏 Karmi，电脑和手机可以在同一局对战。下载来和我打一局：", c: "复制链接", k: "已复制", x: "关闭" },
+    es: { t: "Reta a un rival", d: "Karmi se disfruta más contra alguien que conoces. Invita a un amigo, abre una partida online y dale tu código.", q: "Mejor contra un amigo", b: "Invitar", m: "Encontré un juego de estrategia gratis, Karmi. PC y móvil juegan en la misma partida. Descárgalo y juega contra mí:", c: "Copiar enlace", k: "Copiado", x: "Cerrar" },
+    ar: { t: "تحدَّ خصمًا", d: "كارمي أمتع أمام شخص تعرفه. ادعُ صديقًا، وافتح مباراة أونلاين وأعطه الرمز.", q: "اللعب أمتع ضد صديق", b: "ادعُ صديقًا", m: "وجدت لعبة استراتيجية مجانية اسمها كارمي، والكمبيوتر والهاتف يلعبان في المباراة نفسها. حمّلها والعب ضدي:", c: "نسخ الرابط", k: "تم النسخ", x: "إغلاق" },
+    fr: { t: "Défiez un rival", d: "Karmi est encore meilleur contre quelqu'un que vous connaissez. Invitez un ami, ouvrez une partie en ligne et donnez-lui votre code.", q: "Plus fun contre un ami", b: "Inviter", m: "J'ai trouvé un jeu de stratégie gratuit, Karmi. PC et téléphone jouent dans la même partie. Télécharge-le et joue contre moi :", c: "Copier le lien", k: "Copié", x: "Fermer" },
+    pt: { t: "Chame um rival", d: "Karmi é melhor contra alguém que você conhece. Convide um amigo, abra uma partida online e passe o seu código.", q: "Melhor contra um amigo", b: "Convidar", m: "Achei um jogo de estratégia grátis, o Karmi. PC e celular jogam na mesma partida. Baixe e jogue contra mim:", c: "Copiar link", k: "Copiado", x: "Fechar" },
+    ru: { t: "Позови соперника", d: "В Karmi интереснее играть против знакомых. Пригласи друга, создай онлайн-матч и дай ему свой код.", q: "С другом интереснее", b: "Пригласить", m: "Есть бесплатная стратегия Karmi: ПК и телефон играют в одном матче. Скачивай и сыграй против меня:", c: "Копировать", k: "Скопировано", x: "Закрыть" },
+    de: { t: "Rivalen einladen", d: "Karmi macht gegen Bekannte am meisten Spaß. Lade einen Freund ein, öffne ein Online-Match und gib deinen Code weiter.", q: "Gegen Freunde macht's mehr Spaß", b: "Einladen", m: "Ich habe ein kostenloses Strategiespiel gefunden: Karmi. PC und Handy spielen im selben Match. Lade es herunter und spiel gegen mich:", c: "Link kopieren", k: "Kopiert", x: "Schließen" },
+    ja: { t: "ライバルを呼ぼう", d: "Karmiは知っている人との対戦がいちばん楽しい。友だちを招待し、オンライン対戦を開いてコードを伝えよう。", q: "友だちとの対戦が楽しい", b: "招待する", m: "Karmiという無料の戦略ゲームを見つけたよ。PCとスマホが同じ試合で戦える。ダウンロードして対戦しよう：", c: "リンクをコピー", k: "コピー済み", x: "閉じる" },
+    pl: { t: "Wezwij rywala", d: "W Karmi najlepiej gra się przeciw komuś znajomemu. Zaproś znajomych, otwórz mecz online i podaj swój kod.", q: "Najlepiej grać ze znajomymi", b: "Zaproś", m: "Jest darmowa gra strategiczna Karmi: PC i telefon grają w tym samym meczu. Pobierz i zagraj przeciwko mnie:", c: "Kopiuj link", k: "Skopiowano", x: "Zamknij" },
+    he: { t: "קראו ליריב", d: "הכי כיף לשחק בקארמי מול מישהו שמכירים. הזמינו חבר, פתחו משחק אונליין ותנו לו את הקוד.", q: "הכי כיף מול חבר", b: "הזמנת חבר", m: "מצאתי משחק אסטרטגיה חינמי, קארמי. מחשב וטלפון משחקים באותו קרב. להוריד ולשחק נגדי:", c: "העתקת קישור", k: "הועתק", x: "סגירה" }
+  };
+  var S = T[lang] || T.en, url = "https://eccbaby-ux.github.io/karmi/" + (T[lang] ? lang : "en") + "/?src=friend-" + (T[lang] ? lang : "en");
+
+  var css = document.createElement("style");
+  css.textContent =
+    "#invite{margin:0 0 30px}#invite>div{flex:1 1 320px}#invite .gbtn{cursor:pointer;background:none}" +
+    ".invbar{position:fixed;z-index:60;bottom:16px;inset-inline-start:84px;box-sizing:border-box;height:52px;max-width:calc(100vw - 100px);display:flex;align-items:center;gap:10px;padding:0 14px;padding-inline-end:4px;border-radius:12px;background:#1a110b;border:1px solid var(--gold-dk);box-shadow:0 8px 22px rgba(0,0,0,.55);color:var(--ink);font:500 14px/1.25 var(--body)}" +
+    ".invbar[hidden]{display:none}.invbar p{margin:0;flex:1 1 auto;min-width:0}" +
+    ".invbar .go{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#23160a;font:700 14px/1 var(--body);white-space:nowrap;cursor:pointer}" +
+    ".invbar .x{flex:none;width:36px;height:44px;border:0;padding:0;background:none;color:var(--muted);font:400 22px/1 system-ui,sans-serif;cursor:pointer}" +
+    "@media(max-width:860px){.invbar{bottom:12px;height:46px;inset-inline:68px 12px;max-width:none;gap:8px;padding-inline-start:12px;padding-inline-end:0;font-size:13px}.invbar .go{padding:0 11px;font-size:13px;min-height:34px}.invbar .x{width:32px}}" +
+    ".a11y-contrast .invbar{background:#000}";
+  document.head.appendChild(css);
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text) e.textContent = text;
+    return e;
+  }
+  function button(cls) {
+    var b = el("button", { type: "button", "class": cls, "aria-live": "polite" }), t = el("span", {}, navigator.share ? S.b : S.c);
+    b.appendChild(t);
+    b.addEventListener("click", function () {
+      if (navigator.share) { navigator.share({ title: "Karmi", text: S.m, url: url }).catch(function () {}); return; }
+      function ok() { t.textContent = S.k; setTimeout(function () { t.textContent = S.c; }, 2000); }
+      function old() {
+        var a = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }); a.value = url; document.body.appendChild(a); a.select();
+        try { if (document.execCommand("copy")) ok(); } catch (e) {} a.remove(); b.focus();
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, old); else old();
+    });
+    return b;
+  }
+
+  var card = el("div", { "class": "help plate", id: "invite" }), txt = el("div");
+  txt.appendChild(el("h3", {}, S.t)); txt.appendChild(el("p", {}, S.d));
+  card.appendChild(txt); card.appendChild(button("gbtn sm"));
+  home.parentNode.insertBefore(card, home);
+
+  var bar = el("div", { "class": "invbar", role: "region", "aria-label": S.t, hidden: "" }), from = null, shown = false;
+  var x = el("button", { type: "button", "class": "x", "aria-label": S.x }, "\u00d7");
+  bar.appendChild(el("p", {}, S.q)); bar.appendChild(button("go")); bar.appendChild(x);
+  document.body.appendChild(bar);
+  function close() { if (bar.hidden) return; bar.hidden = true; if (from) from.focus({ preventScroll: true }); }
+  x.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  if (location.hash === "#invite-bar") bar.hidden = false;   // look at the bar without pressing a download link (a press is counted)
+  // Never touches the download itself: the link works as before, the bar only appears beside it, once per visit.
+  dl.forEach(function (a) {
+    a.addEventListener("click", function () { if (shown) return; shown = true; from = a; setTimeout(function () { bar.hidden = false; }, 900); });
+  });
+})();
