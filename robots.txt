@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://eccbaby-ux.github.io/karmi/sitemap.xml
