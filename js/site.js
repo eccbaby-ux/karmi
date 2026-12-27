@@ -155,3 +155,97 @@
     verFill();
   }).catch(function () {});
 })();
+/* Karmi site: "Call a rival" (invite a friend).
+   1. A card in the community section, always there.
+   2. A small sheet that opens after a download button is pressed, while the file downloads.
+   Every invite link carries ?src=friend-<lang>, so the download counter shows how many people came from a friend.
+   Nothing is sent or stored here: the buttons only open the visitor's own app with a ready text, and they choose
+   whom to send it to. */
+(function () {
+  var home = document.querySelector("#community .comm"), dl = document.querySelectorAll("[data-dl]");
+  if (!home || !dl.length) return;                       // only on the game page, not on the legal pages
+  var lang = document.documentElement.lang || "en";
+  // t title · d card text · w sheet title · m the message a friend gets · s share · c copy · k copied · x close
+  var T = {
+    en: { t: "Call a rival", d: "Karmi is best against someone you know. Send a friend the link. When they have the game, open an online match and give them your code.", w: "While it downloads, call a rival", m: "Found a free strategy game called Karmi. PC and phone play in the same match. Download it and play against me:", s: "Share", c: "Copy link", k: "Copied", x: "Close" },
+    zh: { t: "召唤对手", d: "和认识的人对战，Karmi 才最好玩。把链接发给朋友，等对方装好游戏，开一局联机对战，再把房间代码发过去。", w: "下载的同时，召唤一个对手", m: "发现一款免费策略游戏 Karmi，电脑和手机可以在同一局对战。下载来和我打一局：", s: "分享", c: "复制链接", k: "已复制", x: "关闭" },
+    es: { t: "Reta a un rival", d: "Karmi se disfruta más contra alguien que conoces. Envíale el enlace a un amigo. Cuando tenga el juego, abre una partida online y dale tu código.", w: "Mientras se descarga, reta a un rival", m: "Encontré un juego de estrategia gratis, Karmi. PC y móvil juegan en la misma partida. Descárgalo y juega contra mí:", s: "Compartir", c: "Copiar enlace", k: "Copiado", x: "Cerrar" },
+    ar: { t: "تحدَّ خصمًا", d: "كارمي أمتع أمام شخص تعرفه. أرسل الرابط إلى صديق، وعندما تصبح اللعبة لديه افتح مباراة أونلاين وأعطه الرمز.", w: "أثناء التحميل، تحدَّ خصمًا", m: "وجدت لعبة استراتيجية مجانية اسمها كارمي، والكمبيوتر والهاتف يلعبان في المباراة نفسها. حمّلها والعب ضدي:", s: "مشاركة", c: "نسخ الرابط", k: "تم النسخ", x: "إغلاق" },
+    fr: { t: "Défiez un rival", d: "Karmi est encore meilleur contre quelqu'un que vous connaissez. Envoyez le lien à un ami. Quand il a le jeu, ouvrez une partie en ligne et donnez-lui votre code.", w: "Pendant le téléchargement, défiez un rival", m: "J'ai trouvé un jeu de stratégie gratuit, Karmi. PC et téléphone jouent dans la même partie. Télécharge-le et joue contre moi :", s: "Partager", c: "Copier le lien", k: "Copié", x: "Fermer" },
+    pt: { t: "Chame um rival", d: "Karmi é melhor contra alguém que você conhece. Envie o link a um amigo. Quando ele tiver o jogo, abra uma partida online e passe o seu código.", w: "Enquanto baixa, chame um rival", m: "Achei um jogo de estratégia grátis, o Karmi. PC e celular jogam na mesma partida. Baixe e jogue contra mim:", s: "Compartilhar", c: "Copiar link", k: "Copiado", x: "Fechar" },
+    ru: { t: "Позови соперника", d: "В Karmi интереснее играть против знакомых. Отправь другу ссылку. Когда он установит игру, создай онлайн-матч и дай ему свой код.", w: "Пока идёт загрузка, позови соперника", m: "Есть бесплатная стратегия Karmi: ПК и телефон играют в одном матче. Скачивай и сыграй против меня:", s: "Поделиться", c: "Скопировать ссылку", k: "Скопировано", x: "Закрыть" },
+    de: { t: "Fordere einen Rivalen heraus", d: "Karmi macht gegen Bekannte am meisten Spaß. Schick den Link an einen Freund. Sobald das Spiel installiert ist, öffne ein Online-Match und gib deinen Code weiter.", w: "Fordere beim Herunterladen einen Rivalen heraus", m: "Ich habe ein kostenloses Strategiespiel gefunden: Karmi. PC und Handy spielen im selben Match. Lade es herunter und spiel gegen mich:", s: "Teilen", c: "Link kopieren", k: "Kopiert", x: "Schließen" },
+    ja: { t: "ライバルを呼ぼう", d: "Karmiは知っている人との対戦がいちばん楽しい。友だちにリンクを送り、相手の準備ができたらオンライン対戦を開いてコードを伝えよう。", w: "ダウンロード中にライバルを呼ぼう", m: "Karmiという無料の戦略ゲームを見つけたよ。PCとスマホが同じ試合で戦える。ダウンロードして対戦しよう：", s: "共有", c: "リンクをコピー", k: "コピーしました", x: "閉じる" },
+    pl: { t: "Wezwij rywala", d: "W Karmi najlepiej gra się przeciw komuś znajomemu. Wyślij link. Gdy druga osoba ma już grę, otwórz mecz online i podaj swój kod.", w: "Zanim się pobierze, wezwij rywala", m: "Jest darmowa gra strategiczna Karmi: PC i telefon grają w tym samym meczu. Pobierz i zagraj przeciwko mnie:", s: "Udostępnij", c: "Kopiuj link", k: "Skopiowano", x: "Zamknij" },
+    he: { t: "קראו ליריב", d: "הכי כיף לשחק בקארמי מול מישהו שמכירים. שלחו קישור לחבר, וכשהמשחק אצלו פתחו משחק אונליין ותנו לו את הקוד.", w: "עד שזה יורד, קראו ליריב", m: "מצאתי משחק אסטרטגיה חינמי, קארמי. מחשב וטלפון משחקים באותו קרב. להוריד ולשחק נגדי:", s: "שיתוף", c: "העתקת קישור", k: "הועתק", x: "סגירה" }
+  };
+  var S = T[lang] || T.en;
+  var url = "https://eccbaby-ux.github.io/karmi/" + (T[lang] ? lang : "en") + "/?src=friend-" + (T[lang] ? lang : "en");
+  var E = encodeURIComponent, both = S.m + " " + url;
+  var APPS = {
+    WhatsApp: "https://wa.me/?text=" + E(both),
+    Telegram: "https://t.me/share/url?url=" + E(url) + "&text=" + E(S.m),
+    LINE: "https://line.me/R/share?text=" + E(both)
+  };
+  var order = lang === "ja" ? ["LINE"] : lang === "zh" ? ["LINE", "WhatsApp", "Telegram"] : ["WhatsApp", "Telegram"];
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".inv{margin-top:30px;text-align:center;padding:8px 6px}" +
+    ".inv h3,.invs h3{font:400 26px var(--display);color:var(--gold-hi);margin:0}" +
+    ".inv p{color:var(--muted);max-width:640px;margin:8px auto 0}" +
+    ".invb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}" +
+    ".invb a,.invb button{font:600 15px var(--body);min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:10px;border:1px solid var(--gold-dk);background:var(--wood2);color:var(--ink);cursor:pointer;text-decoration:none}" +
+    ".invb a:hover,.invb button:hover{border-color:var(--gold);color:var(--gold-hi)}" +
+    ".invs{position:fixed;inset-inline:0;bottom:0;z-index:60;margin:0 auto;max-width:560px;box-sizing:border-box;padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#25180e,#170f09);border:1px solid var(--gold-dk);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -16px 40px rgba(0,0,0,.6);text-align:center}" +
+    "@media(max-width:720px){.invs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}" +   // clears the accessibility button
+    ".invs[hidden]{display:none}.invs h3{padding-inline:40px}" +
+    ".invx{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer}" +
+    ".a11y-contrast .invs,.a11y-contrast .invb a,.a11y-contrast .invb button{background:#000}";
+  document.head.appendChild(css);
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text) e.textContent = text;
+    return e;
+  }
+  function buttons() {
+    var row = el("div", { "class": "invb" });
+    if (navigator.share) {
+      var s = el("button", { type: "button" }, S.s);
+      s.addEventListener("click", function () { navigator.share({ title: "Karmi", text: S.m, url: url }).catch(function () {}); });
+      row.appendChild(s);
+    }
+    order.forEach(function (n) { row.appendChild(el("a", { href: APPS[n], target: "_blank", rel: "noopener" }, n)); });
+    var c = el("button", { type: "button", "aria-live": "polite" }, S.c);
+    c.addEventListener("click", function () {
+      function ok() { c.textContent = S.k; setTimeout(function () { c.textContent = S.c; }, 2000); }
+      function old() {
+        var t = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }); t.value = url; document.body.appendChild(t); t.select();
+        try { if (document.execCommand("copy")) ok(); } catch (e) {} t.remove(); c.focus();
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, old); else old();
+    });
+    row.appendChild(c);
+    return row;
+  }
+
+  var card = el("div", { "class": "inv plate", id: "invite" });
+  card.appendChild(el("h3", {}, S.t)); card.appendChild(el("p", {}, S.d)); card.appendChild(buttons());
+  home.parentNode.insertBefore(card, home);
+  home.style.marginTop = "30px";
+
+  var sheet = el("div", { "class": "invs", role: "region", "aria-labelledby": "invs-t", hidden: "" }), from = null;
+  var x = el("button", { type: "button", "class": "invx", "aria-label": S.x }, "×");
+  sheet.appendChild(x); sheet.appendChild(el("h3", { id: "invs-t" }, S.w)); sheet.appendChild(buttons());
+  document.body.appendChild(sheet);
+  function close() { if (sheet.hidden) return; sheet.hidden = true; if (from) from.focus({ preventScroll: true }); }
+  x.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  // Never touches the download itself: the link works as before, the sheet only opens beside it, once per visit.
+  var shown = false;
+  dl.forEach(function (a) {
+    a.addEventListener("click", function () { if (shown) return; shown = true; from = a; setTimeout(function () { sheet.hidden = false; }, 900); });
+  });
+})();
