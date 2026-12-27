@@ -243,7 +243,6 @@
   function close() { if (sheet.hidden) return; sheet.hidden = true; if (from) from.focus({ preventScroll: true }); }
   x.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-  if (location.hash === "#invite-sheet") sheet.hidden = false;   // look at the sheet without pressing a download link (a press is counted)
   // Never touches the download itself: the link works as before, the sheet only opens beside it, once per visit.
   var shown = false;
   dl.forEach(function (a) {
