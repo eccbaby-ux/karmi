@@ -1,14 +1,14 @@
 /* Karmi match nights: shows the next night in the visitor's own time. Ends by itself after END; delete this file and the elements with data-mn to take it off. */
 (function(){
-  var H=36e5, W=168*H, LEN=2*H, END=Date.UTC(2027,1,1), LAST={sat:Date.UTC(2027,0,2,18), sun:Date.UTC(2027,0,3,12)};
+  var H=36e5, W=168*H, LEN=2*H, END=Date.UTC(2027,1,1), FIRST={sat:Date.UTC(2027,0,16,18), sun:Date.UTC(2027,0,10,12)};
   var now=Date.now(), t=/[?&]mn=(\d{12})/.exec(location.search);
   if(t){t=t[1];now=Date.UTC(+t.slice(0,4),t.slice(4,6)-1,+t.slice(6,8),+t.slice(8,10),+t.slice(10,12));}
-  function next(k){var s=LAST[k];while(s+LEN<=now)s+=W;return s;}
-  var n={sat:next("sat"),sun:next("sun")}; n.next=Math.min(n.sat,n.sun);
+  function next(k){var s=FIRST[k];while(s+LEN<=now)s+=W;return s;}
+  var n={sat:next("sat"),sun:next("sun")}; n.next=Math.min(n.sat,n.sun); var slot={next:n.next,sat:n.next,sun:Math.max(n.sat,n.sun)};
   var l=document.documentElement.lang||"en"; if(l==="ar")l="ar-u-nu-latn";
   function show(){
     document.querySelectorAll("[data-mn]").forEach(function(el){
-      var s=n[el.getAttribute("data-mn")]; if(s>=END)return;
+      var s=slot[el.getAttribute("data-mn")]; if(s>=END)return;
       if(s<=now&&el.getAttribute("data-mn-now")){el.textContent=el.getAttribute("data-mn-now");return;}
       try{el.textContent=new Intl.DateTimeFormat(l,{weekday:el.hasAttribute("data-mn-long")?"long":"short",day:"numeric",month:el.hasAttribute("data-mn-long")?"long":"short",hour:"numeric",minute:"2-digit"}).format(s);}catch(e){}
     });
