@@ -243,7 +243,9 @@ td{color:var(--ink)}
 .gallery img:hover{transform:scale(1.025)}
 
 /* community */
-.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.comm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.cc:has([data-soon]){display:none}
+@media (max-width:1120px){.nav a[href="#gallery"]{display:none}}
 .cc{position:relative;text-align:center;padding:30px 20px 26px;border-radius:14px;background:linear-gradient(180deg,#25180e,#170f09);box-shadow:0 0 0 1px rgba(216,178,90,.3),0 16px 30px rgba(0,0,0,.45)}
 .cc .ic{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #120a06,0 0 0 7px var(--gold-dk)}
 .cc .ic svg{width:38px;height:38px}
@@ -357,6 +359,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <a class="brand" href="#top"><img src="../media/icon.webp" alt=""><span data-i18n="hero.title">KARMI</span></a>
   <ul>
     <li><a href="#world" data-i18n="nav.world">Świat</a></li>
+    <li><a href="#gallery" data-i18n="gal.title">Zrzuty ekranu</a></li>
     <li><a href="#story" data-i18n="nav.trailer">Historia</a></li>
     <li><a href="#download" data-i18n="nav.download">Pobierz</a></li>
     <li><a href="#install" data-i18n="nav.install">Instalacja</a></li>
@@ -375,11 +378,11 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <p class="tag" data-i18n="hero.tag">Prowadź swojego bohatera. Zdobądź ziemię.</p>
   <p class="sub" data-i18n="hero.sub">Cztery królestwa, jedna ziemia. Graj z botami lub online z maksymalnie czterema graczami. Za darmo, w 11 językach.</p>
   <div class="cta">
-    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=pl"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Pobierz na Windows</span><small><span data-ver="pc">1,34 GB</span> · ZIP</small></span></a>
-    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=pl"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Pobierz na Androida</span><small><span data-ver="apk">800 MB</span> · APK</small></span></a>
+    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=pl"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Pobierz na Windows</span><small><span data-ver="pc">1,24 GB</span> · ZIP</small></span></a>
+    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=pl"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Pobierz na Androida</span><small><span data-ver="apk">712 MB</span> · APK</small></span></a>
   </div>
   <div data-mn-wrap hidden><a class="verpill mnpill" href="match-night.html"><span>Wieczór bitew</span><b data-mn="next" data-mn-now="Trwa właśnie teraz">Niedziela, 19:00 UTC</b></a></div>
-  <div class="verpill"><span><span data-i18n="ver.label">Wersja</span> <b data-ver="name">0.1.0</b> · <span data-i18n="ver.build">kompilacja</span> <b data-ver="code">26122705</b></span><span class="auto"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="ver.auto">Po instalacji gra aktualizuje się sama</span></span></div>
+  <div class="verpill"><span><span data-i18n="ver.label">Wersja</span> <b data-ver="name">0.1.0</b> · <span data-i18n="ver.build">kompilacja</span> <b data-ver="code">26122922</b></span><span class="auto"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="ver.auto">Po instalacji gra aktualizuje się sama</span></span></div>
 </div><span class="scrollcue" aria-hidden="true"></span></header>
 <section class="newyear" aria-labelledby="ny-h" style="padding:32px 0 8px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center">
   <img src="../media/newyear-2027-640.webp" srcset="../media/newyear-2027-640.webp 640w, ../media/newyear-2027.webp 1024w" sizes="(max-width:700px) 90vw, 360px" width="360" height="360" alt="Szczęśliwego Nowego Roku 2027!" loading="lazy" decoding="async" style="width:min(360px,90vw);height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
@@ -408,6 +411,14 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <div class="servi plate"><img src="../media/hero-servi.webp" alt="" width="180" height="180" loading="lazy" decoding="async"><div><h3 data-i18n="servi.name">Servi Wędrowiec</h3><p data-i18n="servi.d">Wędruje po krainie i daje kartę podarunkową temu, kto pierwszy zdobędzie teren, na którym stoi.</p></div></div>
 </div></section>
 
+<section id="gallery" style="padding-top:40px"><div class="wrap">
+  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">Z gry</span><h2 class="h-display gold-text" id="gal-h" data-i18n="gal.title">Zrzuty ekranu</h2></div>
+  <div class="gallery" role="region" tabindex="0" aria-labelledby="gal-h">
+    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-arena-four-kingdoms.webp" alt="Armie czterech królestw spotykają się na arenie finałowej" data-i18n-alt="alt.g_arena"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-controls-pl.webp" alt="Bitwa w grze, ze sterowaniem na ekranie" data-i18n-alt="alt.g_controls"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-select-pl.webp" alt="Wybór królestwa: Ma&#x27;anibo i jego bohater, Wielki Rubelyus" data-i18n-alt="alt.g_select">
+    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sunset-battle.webp" alt="Wojownicy Ma&#x27;anibo szarżują na armię Gerki o zachodzie słońca" data-i18n-alt="alt.g_sunset"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-citadel-siege.webp" alt="Wojownicy Gerki atakują zamek Ma&#x27;anibo" data-i18n-alt="alt.g_siege"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sprakdat-forest.webp" alt="Domki na drzewach i kryształy Sprakdatu" data-i18n-alt="alt.g_forest">
+  </div>
+</div></section>
+
 <section id="story"><div class="wrap trailer">
   <div class="txt"><span class="ribbon" data-i18n="trailer.kicker">Historia</span><h2 class="h-display gold-text" data-i18n="trailer.title">Jak zaczęła się wojna</h2><p data-i18n="trailer.sub">Jedna strzała, jedna przysięga, cztery królestwa. 90 sekund.</p></div>
   <div class="vframe plate"><video data-i18n-aria="trailer.title" aria-label="Jak zaczęła się wojna" controls preload="none" playsinline poster="../media/poster.webp" src="../media/story-pl.mp4" data-src="../media/story-{lang}.mp4"><track kind="captions" src="../media/captions/story-pl.vtt" srclang="pl" label="Polski"></video><details class="transcript"><summary data-i18n="a11y.transcript">Przeczytaj tekst historii</summary><ol data-transcript><li>One arrow. That was all it took to set a whole continent ablaze.</li><li>Karmi. An ancient land, forsaken by its gods. In its south, three peoples kept a fragile peace.</li><li>From across the sea came the barbarians. Rubelyus the Great founded Ma'anibo, and his eldest son, Pank, was born to inherit it.</li><li>One day, Pank felled Gilboa trees in Kalif... on Sprakdat's border.</li><li>In the shadows waited an Aradi scout. His name was Atelk.</li><li>He never asked who stood before him. He simply... did not miss.</li><li>Rubelyus demanded his son's killer.</li><li>But the Aradi never surrender their own. King Agrok refused, and named Atelk... Shield of the Crystal.</li><li>And Rubelyus swore: the whole south would be his.</li><li>From the belly of the volcano, Gome the Priest marched on a purge, in the name of Chaos.</li><li>From the canyons of Gerka, General Shabok went out... to hunt.</li><li>And among them all wanders Servi, granting gifts. To every side.</li><li>Four kingdoms. Eight years of war. And only one will rule the south.</li><li>And you... which kingdom will you lead?</li></ol></details></div>
@@ -416,9 +427,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 <section id="download" style="padding-top:40px"><div class="wrap">
   <div class="shead"><span class="ribbon" data-i18n="dl.kicker">Pobieranie</span><h2 class="h-display gold-text" data-i18n="dl.title">Wybierz platformę</h2><p data-i18n="dl.sub">Zawsze najnowsza wersja. Ta sama gra, ten sam świat, a gracze na PC i telefonie grają razem.</p><i class="ornament"></i></div>
   <div class="dl">
-    <div class="dcard plate pc"><span class="pic"><svg aria-hidden="true"><use href="#i-win"/></svg></span><h3 data-i18n="dl.pc.name">Windows</h3><div class="note" data-i18n="dl.pc.note">Windows 10 / 11 · 64-bit · plik ZIP</div><div class="size"><span><b data-ver="pc">1,34 GB</b> ZIP</span><span><span data-i18n="ver.label">Wersja</span> <b data-ver="name">0.1.0</b> (<span data-ver="code">26122705</span>)</span></div>
+    <div class="dcard plate pc"><span class="pic"><svg aria-hidden="true"><use href="#i-win"/></svg></span><h3 data-i18n="dl.pc.name">Windows</h3><div class="note" data-i18n="dl.pc.note">Windows 10 / 11 · 64-bit · plik ZIP</div><div class="size"><span><b data-ver="pc">1,24 GB</b> ZIP</span><span><span data-i18n="ver.label">Wersja</span> <b data-ver="name">0.1.0</b> (<span data-ver="code">26122922</span>)</span></div>
       <div class="go"><a class="gbtn" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=pl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.pc">Pobierz na Windows</span></a></div></div>
-    <div class="dcard plate an"><span class="pic"><svg aria-hidden="true"><use href="#i-android"/></svg></span><h3 data-i18n="dl.android.name">Android</h3><div class="note" data-i18n="dl.android.note">Android 10 lub nowszy · plik APK</div><div class="size"><span><b data-ver="apk">800 MB</b> APK</span><span><span data-i18n="ver.updated">Aktualizacja</span> <b data-ver="date">27.12.2026</b></span></div>
+    <div class="dcard plate an"><span class="pic"><svg aria-hidden="true"><use href="#i-android"/></svg></span><h3 data-i18n="dl.android.name">Android</h3><div class="note" data-i18n="dl.android.note">Android 10 lub nowszy · plik APK</div><div class="size"><span><b data-ver="apk">712 MB</b> APK</span><span><span data-i18n="ver.updated">Aktualizacja</span> <b data-ver="date">30.12.2026</b></span></div>
       <div class="go"><a class="gbtn red" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=pl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.android">Pobierz na Androida</span></a><span class="qr"><img src="../media/qr-apk-pl.svg" alt=""><span data-i18n="dl.qr">Zeskanuj telefonem, aby pobrać APK</span></span></div></div>
   </div>
 </div></section>
@@ -430,12 +441,12 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <button type="button" class="tab" role="tab" id="tab-an" aria-controls="pane-an" tabindex="-1" data-tab="an" data-tab-group="inst" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span data-i18n="inst.android">Android</span></button>
   </div>
   <div class="steps" role="tabpanel" id="pane-pc" aria-labelledby="tab-pc" data-pane="pc" data-pane-group="inst">
-    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="pc.1.t">Pobierz</h3><p data-i18n-html="pc.1.d">Pobierz Karmi_PC.zip (ok. <bdi data-ver="pc">1,34 GB</bdi>).</p></div>
+    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="pc.1.t">Pobierz</h3><p data-i18n-html="pc.1.d">Pobierz Karmi_PC.zip (ok. <bdi data-ver="pc">1,24 GB</bdi>).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="pc.2.t">Rozpakuj</h3><p data-i18n-html="pc.2.d">Kliknij plik prawym przyciskiem → <b>Wyodrębnij wszystkie</b>, do nowego folderu. Potrzeba ok. 4 GB wolnego miejsca.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="pc.3.t">Uruchom</h3><p data-i18n-html="pc.3.d">Uruchom <b>Karmi.exe</b>. Jeśli pojawi się niebieski ekran Windows, kliknij <b>Więcej informacji</b>, a potem <b>Uruchom mimo to</b>.</p></div>
   </div>
   <div class="steps" role="tabpanel" id="pane-an" aria-labelledby="tab-an" data-pane="an" data-pane-group="inst" hidden>
-    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="an.1.t">Pobierz</h3><p data-i18n-html="an.1.d">Otwórz tę stronę w telefonie i pobierz Karmi.apk (ok. <bdi data-ver="apk">800 MB</bdi>, najlepiej przez Wi‑Fi).</p></div>
+    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="an.1.t">Pobierz</h3><p data-i18n-html="an.1.d">Otwórz tę stronę w telefonie i pobierz Karmi.apk (ok. <bdi data-ver="apk">712 MB</bdi>, najlepiej przez Wi‑Fi).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="an.2.t">Zezwól</h3><p data-i18n-html="an.2.d">Otwórz plik. Jeśli telefon zapyta, włącz <b>Zezwalaj z tego źródła</b> dla przeglądarki lub menedżera plików.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="an.3.t">Graj</h3><p data-i18n-html="an.3.d">Stuknij <b>Zainstaluj</b> i otwórz Karmi.</p></div>
   </div>
@@ -453,7 +464,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <tr><th data-i18n="req.os">System</th><td colspan="2" data-i18n="req.pc.os">Windows 10 / 11, 64-bit</td></tr>
         <tr><th data-i18n="req.gpu">Grafika</th><td><span data-i18n="req.pc.gpu">Karta graficzna z DirectX 11</span></td><td data-i18n="req.pc.gpu.t">NVIDIA RTX 3050 (4 GB)</td></tr>
         <tr><th data-i18n="req.ram">Pamięć</th><td><span data-i18n="req.pc.ram">8 GB</span><span class="est" data-i18n="req.est">szacunek</span></td><td>—</td></tr>
-        <tr><th data-i18n="req.disk">Miejsce</th><td colspan="2" data-i18n="req.pc.disk">4 GB wolnego (<bdi data-ver="pc">1,34 GB</bdi> pobierania, <bdi>2,5 GB</bdi> po rozpakowaniu)</td></tr>
+        <tr><th data-i18n="req.disk">Miejsce</th><td colspan="2" data-i18n="req.pc.disk">4 GB wolnego (<bdi data-ver="pc">1,24 GB</bdi> pobierania, <bdi>2,5 GB</bdi> po rozpakowaniu)</td></tr>
         <tr><th data-i18n="req.net">Sieć</th><td colspan="2" data-i18n="req.net.v">Internet do gry online i aktualizacji</td></tr>
       </tbody></table></div>
     <div class="rtable plate"><h3><svg aria-hidden="true"><use href="#i-android"/></svg>Android</h3>
@@ -466,14 +477,6 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       </tbody></table></div>
   </div>
   <p class="reqnote" data-i18n="req.note">Wiersze oznaczone „szacunek” nie zostały jeszcze zmierzone na słabszych urządzeniach. Reszta jest zmierzona na obecnej wersji.</p>
-</div></section>
-
-<section id="gallery" style="padding-top:40px"><div class="wrap">
-  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">Z gry</span><h2 class="h-display gold-text" id="gal-h" data-i18n="gal.title">Zrzuty ekranu</h2></div>
-  <div class="gallery" role="region" tabindex="0" aria-labelledby="gal-h">
-    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-arena-four-kingdoms.webp" alt="Armie czterech królestw spotykają się na arenie finałowej" data-i18n-alt="alt.g_arena"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-controls-pl.webp" alt="Bitwa w grze, ze sterowaniem na ekranie" data-i18n-alt="alt.g_controls"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-select-pl.webp" alt="Wybór królestwa: Ma&#x27;anibo i jego bohater, Wielki Rubelyus" data-i18n-alt="alt.g_select">
-    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sunset-battle.webp" alt="Wojownicy Ma&#x27;anibo szarżują na armię Gerki o zachodzie słońca" data-i18n-alt="alt.g_sunset"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-citadel-siege.webp" alt="Wojownicy Gerki atakują zamek Ma&#x27;anibo" data-i18n-alt="alt.g_siege"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sprakdat-forest.webp" alt="Domki na drzewach i kryształy Sprakdatu" data-i18n-alt="alt.g_forest">
-  </div>
 </div></section>
 
 <section id="community" style="padding-top:40px"><div class="wrap">
@@ -492,9 +495,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div><a class="brand" href="#top"><img src="../media/icon.webp" alt=""><span data-i18n="hero.title">KARMI</span></a><p style="margin-top:12px;max-width:300px" data-i18n="hero.tag">Prowadź swojego bohatera. Zdobądź ziemię.</p><p style="margin-top:6px;font-size:13px;color:var(--dim)" data-i18n="foot.free">Karmi jest darmowe.</p></div>
     <div><h2 class="fh" data-i18n="foot.play">Graj</h2><ul><li><a data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=pl" data-i18n="foot.pc">Pobierz na Windows</a></li><li><a data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=pl" data-i18n="foot.android">Pobierz na Androida</a></li><li><a href="#install" data-i18n="foot.install">Pomoc z instalacją</a></li></ul></div>
     <div><h2 class="fh" data-i18n="foot.game">Gra</h2><ul><li><a href="#world" data-i18n="foot.world">Świat</a></li><li><a href="#story" data-i18n="foot.trailer">Historia</a></li><li><a href="match-night.html">Wieczory bitew</a></li><li><a href="#reqs" data-i18n="foot.reqs">Wymagania</a></li><li><a href="accessibility.html" data-a11y-page data-i18n="foot.a11y">Deklaracja dostępności</a></li></ul></div>
-    <div><h2 class="fh" data-i18n="foot.comm">Społeczność</h2><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li></ul></div>
+    <div><h2 class="fh" data-i18n="foot.comm">Społeczność</h2><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li><li><a href="mailto:karmi2021game@gmail.com?subject=Karmi" data-i18n="help.btn">Napisz do nas</a></li></ul></div>
   </div>
-  <div class="fbot"><span data-i18n="foot.copy">© 2026 Karmi · gra niezależna</span><span class="flegal"><a href="privacy.html">Prywatność</a> · <a href="terms.html">Regulamin</a></span><span><span data-i18n="ver.label">Wersja</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122705</span></span></div>
+  <div class="fbot"><span data-i18n="foot.copy">© 2026 Karmi · gra niezależna</span><span class="flegal"><a href="privacy.html">Prywatność</a> · <a href="terms.html">Regulamin</a></span><span><span data-i18n="ver.label">Wersja</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122922</span></span></div>
 </div></footer>
 <div class="a11yw" data-a11y>
   <button type="button" data-a11y-open aria-expanded="false" aria-controls="a11yp" data-i18n-aria="a11y.btn" aria-label="Dostępność"><svg aria-hidden="true"><use href="#i-access"/></svg></button>

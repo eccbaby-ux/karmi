@@ -243,7 +243,9 @@ td{color:var(--ink)}
 .gallery img:hover{transform:scale(1.025)}
 
 /* community */
-.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.comm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.cc:has([data-soon]){display:none}
+@media (max-width:1120px){.nav a[href="#gallery"]{display:none}}
 .cc{position:relative;text-align:center;padding:30px 20px 26px;border-radius:14px;background:linear-gradient(180deg,#25180e,#170f09);box-shadow:0 0 0 1px rgba(216,178,90,.3),0 16px 30px rgba(0,0,0,.45)}
 .cc .ic{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #120a06,0 0 0 7px var(--gold-dk)}
 .cc .ic svg{width:38px;height:38px}
@@ -357,6 +359,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <a class="brand" href="#top"><img src="../media/icon.webp" alt=""><span data-i18n="hero.title">КАРМИ</span></a>
   <ul>
     <li><a href="#world" data-i18n="nav.world">Мир</a></li>
+    <li><a href="#gallery" data-i18n="gal.title">Скриншоты</a></li>
     <li><a href="#story" data-i18n="nav.trailer">История</a></li>
     <li><a href="#download" data-i18n="nav.download">Скачать</a></li>
     <li><a href="#install" data-i18n="nav.install">Установка</a></li>
@@ -375,11 +378,11 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <p class="tag" data-i18n="hero.tag">Веди своего героя. Захвати землю.</p>
   <p class="sub" data-i18n="hero.sub">Четыре королевства, одна земля. Играй против ботов или онлайн вчетвером. Бесплатно, на 11 языках.</p>
   <div class="cta">
-    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ru"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Скачать для Windows</span><small><span data-ver="pc">1,34 ГБ</span> · ZIP</small></span></a>
-    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ru"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Скачать для Android</span><small><span data-ver="apk">800 МБ</span> · APK</small></span></a>
+    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ru"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">Скачать для Windows</span><small><span data-ver="pc">1,24 ГБ</span> · ZIP</small></span></a>
+    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ru"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">Скачать для Android</span><small><span data-ver="apk">712 МБ</span> · APK</small></span></a>
   </div>
   <div data-mn-wrap hidden><a class="verpill mnpill" href="match-night.html"><span>Вечер сражений</span><b data-mn="next" data-mn-now="Идёт прямо сейчас">Воскресенье, 19:00 UTC</b></a></div>
-  <div class="verpill"><span><span data-i18n="ver.label">Версия</span> <b data-ver="name">0.1.0</b> · <span data-i18n="ver.build">сборка</span> <b data-ver="code">26122705</b></span><span class="auto"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="ver.auto">После установки игра обновляется сама</span></span></div>
+  <div class="verpill"><span><span data-i18n="ver.label">Версия</span> <b data-ver="name">0.1.0</b> · <span data-i18n="ver.build">сборка</span> <b data-ver="code">26122922</b></span><span class="auto"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="ver.auto">После установки игра обновляется сама</span></span></div>
 </div><span class="scrollcue" aria-hidden="true"></span></header>
 <section class="newyear" aria-labelledby="ny-h" style="padding:32px 0 8px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center">
   <img src="../media/newyear-2027-640.webp" srcset="../media/newyear-2027-640.webp 640w, ../media/newyear-2027.webp 1024w" sizes="(max-width:700px) 90vw, 360px" width="360" height="360" alt="С Новым 2027 годом!" loading="lazy" decoding="async" style="width:min(360px,90vw);height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
@@ -408,6 +411,14 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <div class="servi plate"><img src="../media/hero-servi.webp" alt="" width="180" height="180" loading="lazy" decoding="async"><div><h3 data-i18n="servi.name">Серви Странник</h3><p data-i18n="servi.d">Бродит по земле и дарит карту тому, кто первым захватит территорию, где он стоит.</p></div></div>
 </div></section>
 
+<section id="gallery" style="padding-top:40px"><div class="wrap">
+  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">Из игры</span><h2 class="h-display gold-text" id="gal-h" data-i18n="gal.title">Скриншоты</h2></div>
+  <div class="gallery" role="region" tabindex="0" aria-labelledby="gal-h">
+    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-arena-four-kingdoms.webp" alt="Армии четырёх королевств сходятся на финальной арене" data-i18n-alt="alt.g_arena"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-controls-ru.webp" alt="Битва в игре, с управлением на экране" data-i18n-alt="alt.g_controls"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-select-ru.webp" alt="Выбор королевства: Маанибо и его герой, Великий Рубелиус" data-i18n-alt="alt.g_select">
+    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sunset-battle.webp" alt="Воины Маанибо атакуют армию Герки на закате" data-i18n-alt="alt.g_sunset"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-citadel-siege.webp" alt="Воины Герки штурмуют замок Маанибо" data-i18n-alt="alt.g_siege"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sprakdat-forest.webp" alt="Дома на деревьях и кристаллы Спракдата" data-i18n-alt="alt.g_forest">
+  </div>
+</div></section>
+
 <section id="story"><div class="wrap trailer">
   <div class="txt"><span class="ribbon" data-i18n="trailer.kicker">История</span><h2 class="h-display gold-text" data-i18n="trailer.title">Как началась война</h2><p data-i18n="trailer.sub">Одна стрела, одна клятва, четыре королевства. 90 секунд.</p></div>
   <div class="vframe plate"><video data-i18n-aria="trailer.title" aria-label="Как началась война" controls preload="none" playsinline poster="../media/poster.webp" src="../media/story-ru.mp4" data-src="../media/story-{lang}.mp4"><track kind="captions" src="../media/captions/story-ru.vtt" srclang="ru" label="Русский"></video><details class="transcript"><summary data-i18n="a11y.transcript">Прочитать текст истории</summary><ol data-transcript><li>One arrow. That was all it took to set a whole continent ablaze.</li><li>Karmi. An ancient land, forsaken by its gods. In its south, three peoples kept a fragile peace.</li><li>From across the sea came the barbarians. Rubelyus the Great founded Ma'anibo, and his eldest son, Pank, was born to inherit it.</li><li>One day, Pank felled Gilboa trees in Kalif... on Sprakdat's border.</li><li>In the shadows waited an Aradi scout. His name was Atelk.</li><li>He never asked who stood before him. He simply... did not miss.</li><li>Rubelyus demanded his son's killer.</li><li>But the Aradi never surrender their own. King Agrok refused, and named Atelk... Shield of the Crystal.</li><li>And Rubelyus swore: the whole south would be his.</li><li>From the belly of the volcano, Gome the Priest marched on a purge, in the name of Chaos.</li><li>From the canyons of Gerka, General Shabok went out... to hunt.</li><li>And among them all wanders Servi, granting gifts. To every side.</li><li>Four kingdoms. Eight years of war. And only one will rule the south.</li><li>And you... which kingdom will you lead?</li></ol></details></div>
@@ -416,9 +427,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 <section id="download" style="padding-top:40px"><div class="wrap">
   <div class="shead"><span class="ribbon" data-i18n="dl.kicker">Скачать</span><h2 class="h-display gold-text" data-i18n="dl.title">Выбери платформу</h2><p data-i18n="dl.sub">Всегда последняя версия. Та же игра, тот же мир, и игроки на PC и телефонах играют вместе.</p><i class="ornament"></i></div>
   <div class="dl">
-    <div class="dcard plate pc"><span class="pic"><svg aria-hidden="true"><use href="#i-win"/></svg></span><h3 data-i18n="dl.pc.name">Windows</h3><div class="note" data-i18n="dl.pc.note">Windows 10 / 11 · 64 бит · ZIP-файл</div><div class="size"><span><b data-ver="pc">1,34 ГБ</b> ZIP</span><span><span data-i18n="ver.label">Версия</span> <b data-ver="name">0.1.0</b> (<span data-ver="code">26122705</span>)</span></div>
+    <div class="dcard plate pc"><span class="pic"><svg aria-hidden="true"><use href="#i-win"/></svg></span><h3 data-i18n="dl.pc.name">Windows</h3><div class="note" data-i18n="dl.pc.note">Windows 10 / 11 · 64 бит · ZIP-файл</div><div class="size"><span><b data-ver="pc">1,24 ГБ</b> ZIP</span><span><span data-i18n="ver.label">Версия</span> <b data-ver="name">0.1.0</b> (<span data-ver="code">26122922</span>)</span></div>
       <div class="go"><a class="gbtn" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ru"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.pc">Скачать для Windows</span></a></div></div>
-    <div class="dcard plate an"><span class="pic"><svg aria-hidden="true"><use href="#i-android"/></svg></span><h3 data-i18n="dl.android.name">Android</h3><div class="note" data-i18n="dl.android.note">Android 10 и новее · APK-файл</div><div class="size"><span><b data-ver="apk">800 МБ</b> APK</span><span><span data-i18n="ver.updated">Обновлено</span> <b data-ver="date">27.12.2026</b></span></div>
+    <div class="dcard plate an"><span class="pic"><svg aria-hidden="true"><use href="#i-android"/></svg></span><h3 data-i18n="dl.android.name">Android</h3><div class="note" data-i18n="dl.android.note">Android 10 и новее · APK-файл</div><div class="size"><span><b data-ver="apk">712 МБ</b> APK</span><span><span data-i18n="ver.updated">Обновлено</span> <b data-ver="date">30.12.2026</b></span></div>
       <div class="go"><a class="gbtn red" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ru"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.android">Скачать для Android</span></a><span class="qr"><img src="../media/qr-apk-ru.svg" alt=""><span data-i18n="dl.qr">Отсканируй телефоном, чтобы скачать APK</span></span></div></div>
   </div>
 </div></section>
@@ -430,12 +441,12 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <button type="button" class="tab" role="tab" id="tab-an" aria-controls="pane-an" tabindex="-1" data-tab="an" data-tab-group="inst" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span data-i18n="inst.android">Android</span></button>
   </div>
   <div class="steps" role="tabpanel" id="pane-pc" aria-labelledby="tab-pc" data-pane="pc" data-pane-group="inst">
-    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="pc.1.t">Скачай</h3><p data-i18n-html="pc.1.d">Скачай Karmi_PC.zip (около <bdi data-ver="pc">1,34 ГБ</bdi>).</p></div>
+    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="pc.1.t">Скачай</h3><p data-i18n-html="pc.1.d">Скачай Karmi_PC.zip (около <bdi data-ver="pc">1,24 ГБ</bdi>).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="pc.2.t">Распакуй</h3><p data-i18n-html="pc.2.d">Правый клик по файлу → <b>Извлечь все</b>, в новую папку. Нужно около 4 ГБ свободного места.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="pc.3.t">Запусти</h3><p data-i18n-html="pc.3.d">Запусти <b>Karmi.exe</b>. Если появится синий экран Windows, нажми <b>Подробнее</b>, затем <b>Выполнить в любом случае</b>.</p></div>
   </div>
   <div class="steps" role="tabpanel" id="pane-an" aria-labelledby="tab-an" data-pane="an" data-pane-group="inst" hidden>
-    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="an.1.t">Скачай</h3><p data-i18n-html="an.1.d">Открой этот сайт на телефоне и скачай Karmi.apk (около <bdi data-ver="apk">800 МБ</bdi>, лучше по Wi‑Fi).</p></div>
+    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="an.1.t">Скачай</h3><p data-i18n-html="an.1.d">Открой этот сайт на телефоне и скачай Karmi.apk (около <bdi data-ver="apk">712 МБ</bdi>, лучше по Wi‑Fi).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="an.2.t">Разреши</h3><p data-i18n-html="an.2.d">Открой файл. Если телефон спросит, включи <b>Разрешить установку из этого источника</b> для браузера или файлового менеджера.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="an.3.t">Играй</h3><p data-i18n-html="an.3.d">Нажми <b>Установить</b> и открой Карми.</p></div>
   </div>
@@ -453,7 +464,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <tr><th data-i18n="req.os">Система</th><td colspan="2" data-i18n="req.pc.os">Windows 10 / 11, 64 бит</td></tr>
         <tr><th data-i18n="req.gpu">Графика</th><td><span data-i18n="req.pc.gpu">Видеокарта с DirectX 11</span></td><td data-i18n="req.pc.gpu.t">NVIDIA RTX 3050 (4 ГБ)</td></tr>
         <tr><th data-i18n="req.ram">Память</th><td><span data-i18n="req.pc.ram">8 ГБ</span><span class="est" data-i18n="req.est">оценка</span></td><td>—</td></tr>
-        <tr><th data-i18n="req.disk">Место</th><td colspan="2" data-i18n="req.pc.disk">4 ГБ свободно (загрузка <bdi data-ver="pc">1,34 ГБ</bdi>, после распаковки <bdi>2,5 ГБ</bdi>)</td></tr>
+        <tr><th data-i18n="req.disk">Место</th><td colspan="2" data-i18n="req.pc.disk">4 ГБ свободно (загрузка <bdi data-ver="pc">1,24 ГБ</bdi>, после распаковки <bdi>2,5 ГБ</bdi>)</td></tr>
         <tr><th data-i18n="req.net">Сеть</th><td colspan="2" data-i18n="req.net.v">Интернет для игры онлайн и обновлений</td></tr>
       </tbody></table></div>
     <div class="rtable plate"><h3><svg aria-hidden="true"><use href="#i-android"/></svg>Android</h3>
@@ -466,14 +477,6 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       </tbody></table></div>
   </div>
   <p class="reqnote" data-i18n="req.note">Строки с пометкой «оценка» ещё не проверены на слабых устройствах. Всё остальное измерено на текущей версии.</p>
-</div></section>
-
-<section id="gallery" style="padding-top:40px"><div class="wrap">
-  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">Из игры</span><h2 class="h-display gold-text" id="gal-h" data-i18n="gal.title">Скриншоты</h2></div>
-  <div class="gallery" role="region" tabindex="0" aria-labelledby="gal-h">
-    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-arena-four-kingdoms.webp" alt="Армии четырёх королевств сходятся на финальной арене" data-i18n-alt="alt.g_arena"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-controls-ru.webp" alt="Битва в игре, с управлением на экране" data-i18n-alt="alt.g_controls"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-select-ru.webp" alt="Выбор королевства: Маанибо и его герой, Великий Рубелиус" data-i18n-alt="alt.g_select">
-    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sunset-battle.webp" alt="Воины Маанибо атакуют армию Герки на закате" data-i18n-alt="alt.g_sunset"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-citadel-siege.webp" alt="Воины Герки штурмуют замок Маанибо" data-i18n-alt="alt.g_siege"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sprakdat-forest.webp" alt="Дома на деревьях и кристаллы Спракдата" data-i18n-alt="alt.g_forest">
-  </div>
 </div></section>
 
 <section id="community" style="padding-top:40px"><div class="wrap">
@@ -492,9 +495,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div><a class="brand" href="#top"><img src="../media/icon.webp" alt=""><span data-i18n="hero.title">КАРМИ</span></a><p style="margin-top:12px;max-width:300px" data-i18n="hero.tag">Веди своего героя. Захвати землю.</p><p style="margin-top:6px;font-size:13px;color:var(--dim)" data-i18n="foot.free">Карми — бесплатная игра.</p></div>
     <div><h2 class="fh" data-i18n="foot.play">Играть</h2><ul><li><a data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ru" data-i18n="foot.pc">Скачать для Windows</a></li><li><a data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ru" data-i18n="foot.android">Скачать для Android</a></li><li><a href="#install" data-i18n="foot.install">Помощь с установкой</a></li></ul></div>
     <div><h2 class="fh" data-i18n="foot.game">Игра</h2><ul><li><a href="#world" data-i18n="foot.world">Мир</a></li><li><a href="#story" data-i18n="foot.trailer">История</a></li><li><a href="match-night.html">Вечера сражений</a></li><li><a href="#reqs" data-i18n="foot.reqs">Требования</a></li><li><a href="accessibility.html" data-a11y-page data-i18n="foot.a11y">Заявление о доступности</a></li></ul></div>
-    <div><h2 class="fh" data-i18n="foot.comm">Сообщество</h2><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li></ul></div>
+    <div><h2 class="fh" data-i18n="foot.comm">Сообщество</h2><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">Discord</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">WhatsApp</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">YouTube</a></li><li><a href="mailto:karmi2021game@gmail.com?subject=Karmi" data-i18n="help.btn">Написать</a></li></ul></div>
   </div>
-  <div class="fbot"><span data-i18n="foot.copy">© 2026 Карми · независимая игра</span><span class="flegal"><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия использования</a></span><span><span data-i18n="ver.label">Версия</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122705</span></span></div>
+  <div class="fbot"><span data-i18n="foot.copy">© 2026 Карми · независимая игра</span><span class="flegal"><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия использования</a></span><span><span data-i18n="ver.label">Версия</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122922</span></span></div>
 </div></footer>
 <div class="a11yw" data-a11y>
   <button type="button" data-a11y-open aria-expanded="false" aria-controls="a11yp" data-i18n-aria="a11y.btn" aria-label="Доступность"><svg aria-hidden="true"><use href="#i-access"/></svg></button>

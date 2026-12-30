@@ -243,7 +243,9 @@ td{color:var(--ink)}
 .gallery img:hover{transform:scale(1.025)}
 
 /* community */
-.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.comm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.cc:has([data-soon]){display:none}
+@media (max-width:1120px){.nav a[href="#gallery"]{display:none}}
 .cc{position:relative;text-align:center;padding:30px 20px 26px;border-radius:14px;background:linear-gradient(180deg,#25180e,#170f09);box-shadow:0 0 0 1px rgba(216,178,90,.3),0 16px 30px rgba(0,0,0,.45)}
 .cc .ic{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #120a06,0 0 0 7px var(--gold-dk)}
 .cc .ic svg{width:38px;height:38px}
@@ -357,6 +359,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <a class="brand" href="#top"><img src="../media/icon.webp" alt=""><span data-i18n="hero.title">كارمي</span></a>
   <ul>
     <li><a href="#world" data-i18n="nav.world">العالم</a></li>
+    <li><a href="#gallery" data-i18n="gal.title">لقطات شاشة</a></li>
     <li><a href="#story" data-i18n="nav.trailer">القصة</a></li>
     <li><a href="#download" data-i18n="nav.download">تنزيل</a></li>
     <li><a href="#install" data-i18n="nav.install">التثبيت</a></li>
@@ -375,11 +378,11 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <p class="tag" data-i18n="hero.tag">قُد بطلك. اغزُ الأرض.</p>
   <p class="sub" data-i18n="hero.sub">أربع ممالك، أرض واحدة. العب ضد البوتات أو عبر الإنترنت مع ما يصل إلى أربعة لاعبين. مجانًا، بـ 11 لغة.</p>
   <div class="cta">
-    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ar"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">تنزيل للكمبيوتر</span><small><span data-ver="pc">1.34 GB</span> · ZIP</small></span></a>
-    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ar"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">تنزيل لأندرويد</span><small><span data-ver="apk">800 MB</span> · APK</small></span></a>
+    <a class="gbtn pc" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ar"><svg class="i" aria-hidden="true"><use href="#i-win"/></svg><span class="t"><span data-i18n="cta.pc">تنزيل للكمبيوتر</span><small><span data-ver="pc">1.24 GB</span> · ZIP</small></span></a>
+    <a class="gbtn red an" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ar"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span class="t"><span data-i18n="cta.android">تنزيل لأندرويد</span><small><span data-ver="apk">712 MB</span> · APK</small></span></a>
   </div>
   <div data-mn-wrap hidden><a class="verpill mnpill" href="match-night.html"><span>أمسية لعب</span><b data-mn="next" data-mn-now="جارية الآن">الأحد، 19:00 بالتوقيت العالمي</b></a></div>
-  <div class="verpill"><span><span data-i18n="ver.label">الإصدار</span> <b data-ver="name">0.1.0</b> · <span data-i18n="ver.build">البناء</span> <b data-ver="code">26122705</b></span><span class="auto"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="ver.auto">بعد التثبيت تُحدِّث اللعبة نفسها بنفسها</span></span></div>
+  <div class="verpill"><span><span data-i18n="ver.label">الإصدار</span> <b data-ver="name">0.1.0</b> · <span data-i18n="ver.build">البناء</span> <b data-ver="code">26122922</b></span><span class="auto"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="ver.auto">بعد التثبيت تُحدِّث اللعبة نفسها بنفسها</span></span></div>
 </div><span class="scrollcue" aria-hidden="true"></span></header>
 <section class="newyear" aria-labelledby="ny-h" style="padding:32px 0 8px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center">
   <img src="../media/newyear-2027-640.webp" srcset="../media/newyear-2027-640.webp 640w, ../media/newyear-2027.webp 1024w" sizes="(max-width:700px) 90vw, 360px" width="360" height="360" alt="سنة جديدة سعيدة 2027!" loading="lazy" decoding="async" style="width:min(360px,90vw);height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
@@ -408,6 +411,14 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <div class="servi plate"><img src="../media/hero-servi.webp" alt="" width="180" height="180" loading="lazy" decoding="async"><div><h3 data-i18n="servi.name">سيرفي الجوّال</h3><p data-i18n="servi.d">يجوب الأرض ويمنح بطاقة هدية لمن يغزو أولًا المنطقة التي يقف فيها.</p></div></div>
 </div></section>
 
+<section id="gallery" style="padding-top:40px"><div class="wrap">
+  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">من اللعبة</span><h2 class="h-display gold-text" id="gal-h" data-i18n="gal.title">لقطات شاشة</h2></div>
+  <div class="gallery" role="region" tabindex="0" aria-labelledby="gal-h">
+    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-arena-four-kingdoms.webp" alt="جيوش الممالك الأربع تلتقي في الحلبة الأخيرة" data-i18n-alt="alt.g_arena"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-controls-ar.webp" alt="معركة في اللعبة مع أزرار التحكم على الشاشة" data-i18n-alt="alt.g_controls"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-select-ar.webp" alt="اختيار المملكة: مانيبو وبطلها روبليوس العظيم" data-i18n-alt="alt.g_select">
+    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sunset-battle.webp" alt="محاربو مانيبو يهاجمون جيش غيركا عند الغروب" data-i18n-alt="alt.g_sunset"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-citadel-siege.webp" alt="محاربو غيركا يهاجمون قلعة مانيبو" data-i18n-alt="alt.g_siege"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sprakdat-forest.webp" alt="بيوت الأشجار وبلورات سبراكدات" data-i18n-alt="alt.g_forest">
+  </div>
+</div></section>
+
 <section id="story"><div class="wrap trailer">
   <div class="txt"><span class="ribbon" data-i18n="trailer.kicker">القصة</span><h2 class="h-display gold-text" data-i18n="trailer.title">كيف بدأت الحرب</h2><p data-i18n="trailer.sub">سهم واحد، قَسَم واحد، أربع ممالك. 90 ثانية.</p></div>
   <div class="vframe plate"><video data-i18n-aria="trailer.title" aria-label="كيف بدأت الحرب" controls preload="none" playsinline poster="../media/poster.webp" src="../media/story-ar.mp4" data-src="../media/story-{lang}.mp4"><track kind="captions" src="../media/captions/story-ar.vtt" srclang="ar" label="العربية"></video><details class="transcript"><summary data-i18n="a11y.transcript">اقرأ نص القصة</summary><ol data-transcript><li>سهمٌ واحد. لم يتطلّب الأمر أكثر من ذلك، لإشعال قارّةٍ بأكملها.</li><li>كارمي. أرضٌ قديمة هجرتها الآلهة. وفي جنوبها، حافظت ثلاثة شعوب على سلامٍ هشّ.</li><li>ثم، من وراء البحر، جاء البرابرة. أسّس روبليوس العظيم مانيبو، وكان ابنه البكر، بانك، وريثَها.</li><li>ذات يوم، قطع بانك أشجار النيفرا في كاليف... على حدود سبراكدات.</li><li>بين الظلال، كان كشّافٌ تورفاني ينتظر. اسمه أتيلك.</li><li>لم يسأل من يقف أمامه. هو ببساطة... لم يُخطئ.</li><li>طالب روبليوس بتسليمه قاتلَ ابنه.</li><li>لكنّ التورفانيين لا يسلّمون أبناءهم أبدًا. رفض الملك أغروك، وعيّن أتيلك... درعَ البلّور.</li><li>وأقسم روبليوس: سيغزو الجنوب كلّه.</li><li>من جوف البركان، خرج الكاهن غومه في حملة تطهير، باسم الفوضى.</li><li>ومن أودية غيركا، خرج الجنرال شابوك... ليصطاد.</li><li>وبين الجميع يتجوّل سيرفي بالهدايا. لكلّ الأطراف.</li><li>أربع ممالك. ثماني سنوات من الحرب. وواحدةٌ فقط، ستحكم الجنوب.</li><li>وأنت... أيّ مملكةٍ ستقود؟</li></ol></details></div>
@@ -416,9 +427,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 <section id="download" style="padding-top:40px"><div class="wrap">
   <div class="shead"><span class="ribbon" data-i18n="dl.kicker">تنزيل</span><h2 class="h-display gold-text" data-i18n="dl.title">اختر منصتك</h2><p data-i18n="dl.sub">دائمًا أحدث إصدار. اللعبة نفسها والعالم نفسه، ولاعبو الكمبيوتر والهاتف يلعبون معًا.</p><i class="ornament"></i></div>
   <div class="dl">
-    <div class="dcard plate pc"><span class="pic"><svg aria-hidden="true"><use href="#i-win"/></svg></span><h3 data-i18n="dl.pc.name">Windows</h3><div class="note" data-i18n="dl.pc.note"><bdi>Windows 10 / 11</bdi> · ‏64 بت · ملف <bdi>ZIP</bdi></div><div class="size"><span><b data-ver="pc">1.34 GB</b> ZIP</span><span><span data-i18n="ver.label">الإصدار</span> <b data-ver="name">0.1.0</b> (<span data-ver="code">26122705</span>)</span></div>
+    <div class="dcard plate pc"><span class="pic"><svg aria-hidden="true"><use href="#i-win"/></svg></span><h3 data-i18n="dl.pc.name">Windows</h3><div class="note" data-i18n="dl.pc.note"><bdi>Windows 10 / 11</bdi> · ‏64 بت · ملف <bdi>ZIP</bdi></div><div class="size"><span><b data-ver="pc">1.24 GB</b> ZIP</span><span><span data-i18n="ver.label">الإصدار</span> <b data-ver="name">0.1.0</b> (<span data-ver="code">26122922</span>)</span></div>
       <div class="go"><a class="gbtn" data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ar"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.pc">تنزيل للكمبيوتر</span></a></div></div>
-    <div class="dcard plate an"><span class="pic"><svg aria-hidden="true"><use href="#i-android"/></svg></span><h3 data-i18n="dl.android.name">Android</h3><div class="note" data-i18n="dl.android.note">أندرويد 10 أو أحدث · ملف <bdi>APK</bdi></div><div class="size"><span><b data-ver="apk">800 MB</b> APK</span><span><span data-i18n="ver.updated">آخر تحديث</span> <b data-ver="date">27.12.2026</b></span></div>
+    <div class="dcard plate an"><span class="pic"><svg aria-hidden="true"><use href="#i-android"/></svg></span><h3 data-i18n="dl.android.name">Android</h3><div class="note" data-i18n="dl.android.note">أندرويد 10 أو أحدث · ملف <bdi>APK</bdi></div><div class="size"><span><b data-ver="apk">712 MB</b> APK</span><span><span data-i18n="ver.updated">آخر تحديث</span> <b data-ver="date">30.12.2026</b></span></div>
       <div class="go"><a class="gbtn red" data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ar"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.android">تنزيل لأندرويد</span></a><span class="qr"><img src="../media/qr-apk-ar.svg" alt=""><span data-i18n="dl.qr">امسح الرمز بهاتفك لتنزيل ملف <bdi>APK</bdi></span></span></div></div>
   </div>
 </div></section>
@@ -430,12 +441,12 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <button type="button" class="tab" role="tab" id="tab-an" aria-controls="pane-an" tabindex="-1" data-tab="an" data-tab-group="inst" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-android"/></svg><span data-i18n="inst.android">Android</span></button>
   </div>
   <div class="steps" role="tabpanel" id="pane-pc" aria-labelledby="tab-pc" data-pane="pc" data-pane-group="inst">
-    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="pc.1.t">نزِّل</h3><p data-i18n-html="pc.1.d">نزِّل <bdi>Karmi_PC.zip</bdi> (نحو <bdi data-ver="pc">1.34 GB</bdi>).</p></div>
+    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="pc.1.t">نزِّل</h3><p data-i18n-html="pc.1.d">نزِّل <bdi>Karmi_PC.zip</bdi> (نحو <bdi data-ver="pc">1.24 GB</bdi>).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="pc.2.t">فُكَّ الضغط</h3><p data-i18n-html="pc.2.d">انقر بزر الفأرة الأيمن على الملف ← <b>استخراج الكل</b>، إلى مجلد جديد. تحتاج نحو <bdi>4 GB</bdi> من المساحة الفارغة.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="pc.3.t">شغِّل</h3><p data-i18n-html="pc.3.d">شغِّل <b><bdi>Karmi.exe</bdi></b>. إذا ظهرت شاشة ويندوز الزرقاء، انقر <b>مزيد من المعلومات</b> ثم <b>تشغيل على أي حال</b>.</p></div>
   </div>
   <div class="steps" role="tabpanel" id="pane-an" aria-labelledby="tab-an" data-pane="an" data-pane-group="inst" hidden>
-    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="an.1.t">نزِّل</h3><p data-i18n-html="an.1.d">افتح هذا الموقع على هاتفك ونزِّل <bdi>Karmi.apk</bdi> (نحو <bdi data-ver="apk">800 MB</bdi>، ويُفضَّل عبر الواي فاي).</p></div>
+    <div class="step"><div class="num"><span>1</span></div><h3 data-i18n="an.1.t">نزِّل</h3><p data-i18n-html="an.1.d">افتح هذا الموقع على هاتفك ونزِّل <bdi>Karmi.apk</bdi> (نحو <bdi data-ver="apk">712 MB</bdi>، ويُفضَّل عبر الواي فاي).</p></div>
     <div class="step"><div class="num"><span>2</span></div><h3 data-i18n="an.2.t">اسمح</h3><p data-i18n-html="an.2.d">افتح الملف. إذا سألك الهاتف، فعِّل <b>السماح من هذا المصدر</b> للمتصفح أو لمدير الملفات.</p></div>
     <div class="step"><div class="num"><span>3</span></div><h3 data-i18n="an.3.t">العب</h3><p data-i18n-html="an.3.d">اضغط <b>تثبيت</b> وافتح كارمي.</p></div>
   </div>
@@ -453,7 +464,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <tr><th data-i18n="req.os">النظام</th><td colspan="2" data-i18n="req.pc.os"><bdi>Windows 10 / 11</bdi>، ‏64 بت</td></tr>
         <tr><th data-i18n="req.gpu">الرسوميات</th><td><span data-i18n="req.pc.gpu">بطاقة رسوميات تدعم <bdi>DirectX 11</bdi></span></td><td data-i18n="req.pc.gpu.t">NVIDIA RTX 3050 (4 GB)</td></tr>
         <tr><th data-i18n="req.ram">الذاكرة</th><td><span data-i18n="req.pc.ram"><bdi>8 GB</bdi></span><span class="est" data-i18n="req.est">تقدير</span></td><td>—</td></tr>
-        <tr><th data-i18n="req.disk">التخزين</th><td colspan="2" data-i18n="req.pc.disk"><bdi>4 GB</bdi> فارغة (<bdi data-ver="pc">1.34 GB</bdi> للتنزيل، و<bdi>2.5 GB</bdi> بعد فك الضغط)</td></tr>
+        <tr><th data-i18n="req.disk">التخزين</th><td colspan="2" data-i18n="req.pc.disk"><bdi>4 GB</bdi> فارغة (<bdi data-ver="pc">1.24 GB</bdi> للتنزيل، و<bdi>2.5 GB</bdi> بعد فك الضغط)</td></tr>
         <tr><th data-i18n="req.net">الشبكة</th><td colspan="2" data-i18n="req.net.v">إنترنت للعب عبر الشبكة وللتحديثات</td></tr>
       </tbody></table></div>
     <div class="rtable plate"><h3><svg aria-hidden="true"><use href="#i-android"/></svg>Android</h3>
@@ -466,14 +477,6 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       </tbody></table></div>
   </div>
   <p class="reqnote" data-i18n="req.note">الصفوف المعلَّمة بـ «تقدير» لم تُقَس بعد على أجهزة ضعيفة. أما الباقي فمقيس على الإصدار الحالي.</p>
-</div></section>
-
-<section id="gallery" style="padding-top:40px"><div class="wrap">
-  <div class="shead"><span class="ribbon" data-i18n="gal.kicker">من اللعبة</span><h2 class="h-display gold-text" id="gal-h" data-i18n="gal.title">لقطات شاشة</h2></div>
-  <div class="gallery" role="region" tabindex="0" aria-labelledby="gal-h">
-    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-arena-four-kingdoms.webp" alt="جيوش الممالك الأربع تلتقي في الحلبة الأخيرة" data-i18n-alt="alt.g_arena"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-controls-ar.webp" alt="معركة في اللعبة مع أزرار التحكم على الشاشة" data-i18n-alt="alt.g_controls"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-select-ar.webp" alt="اختيار المملكة: مانيبو وبطلها روبليوس العظيم" data-i18n-alt="alt.g_select">
-    <img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sunset-battle.webp" alt="محاربو مانيبو يهاجمون جيش غيركا عند الغروب" data-i18n-alt="alt.g_sunset"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-citadel-siege.webp" alt="محاربو غيركا يهاجمون قلعة مانيبو" data-i18n-alt="alt.g_siege"><img loading="lazy" decoding="async" width="960" height="540" src="../media/shot-sprakdat-forest.webp" alt="بيوت الأشجار وبلورات سبراكدات" data-i18n-alt="alt.g_forest">
-  </div>
 </div></section>
 
 <section id="community" style="padding-top:40px"><div class="wrap">
@@ -492,9 +495,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div><a class="brand" href="#top"><img src="../media/icon.webp" alt=""><span data-i18n="hero.title">كارمي</span></a><p style="margin-top:12px;max-width:300px" data-i18n="hero.tag">قُد بطلك. اغزُ الأرض.</p><p style="margin-top:6px;font-size:13px;color:var(--dim)" data-i18n="foot.free">كارمي لعبة مجانية.</p></div>
     <div><h2 class="fh" data-i18n="foot.play">العب</h2><ul><li><a data-dl="pc" href="https://karmi-dl.dl-counter.workers.dev/pc?l=ar" data-i18n="foot.pc">تنزيل للكمبيوتر</a></li><li><a data-dl="android" href="https://karmi-dl.dl-counter.workers.dev/apk?l=ar" data-i18n="foot.android">تنزيل لأندرويد</a></li><li><a href="#install" data-i18n="foot.install">مساعدة التثبيت</a></li></ul></div>
     <div><h2 class="fh" data-i18n="foot.game">اللعبة</h2><ul><li><a href="#world" data-i18n="foot.world">العالم</a></li><li><a href="#story" data-i18n="foot.trailer">القصة</a></li><li><a href="match-night.html">أمسيات اللعب</a></li><li><a href="#reqs" data-i18n="foot.reqs">متطلبات التشغيل</a></li><li><a href="accessibility.html" data-a11y-page data-i18n="foot.a11y">بيان إمكانية الوصول</a></li></ul></div>
-    <div><h2 class="fh" data-i18n="foot.comm">المجتمع</h2><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">ديسكورد</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">واتساب</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">يوتيوب</a></li></ul></div>
+    <div><h2 class="fh" data-i18n="foot.comm">المجتمع</h2><ul><li><a href="#community" data-link="discord" data-i18n="com.discord">ديسكورد</a></li><li><a href="#community" data-link="whatsapp" data-i18n="com.whatsapp">واتساب</a></li><li><a href="#community" data-link="youtube" data-i18n="com.youtube">يوتيوب</a></li><li><a href="mailto:karmi2021game@gmail.com?subject=Karmi" data-i18n="help.btn">راسلنا</a></li></ul></div>
   </div>
-  <div class="fbot"><span data-i18n="foot.copy">© 2026 كارمي · لعبة مستقلة</span><span class="flegal"><a href="privacy.html">الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span><span><span data-i18n="ver.label">الإصدار</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122705</span></span></div>
+  <div class="fbot"><span data-i18n="foot.copy">© 2026 كارمي · لعبة مستقلة</span><span class="flegal"><a href="privacy.html">الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span><span><span data-i18n="ver.label">الإصدار</span> <span data-ver="name">0.1.0</span> · <span data-ver="code">26122922</span></span></div>
 </div></footer>
 <div class="a11yw" data-a11y>
   <button type="button" data-a11y-open aria-expanded="false" aria-controls="a11yp" data-i18n-aria="a11y.btn" aria-label="إمكانية الوصول"><svg aria-hidden="true"><use href="#i-access"/></svg></button>

@@ -9,8 +9,8 @@
   // Downloads go through the download counter (Cloudflare Worker, website/dl-counter): it counts one
   // download by country and page language, keeps no IP, then sends the visitor on to the newest file on GitHub.
   var COUNTER = "https://karmi-dl.dl-counter.workers.dev/";
-  // Baked fallback = release v0.1.0-26122705 (2026-12-27); the live call below replaces it.
-  var REL = { name: "0.1.0", code: "26122705", pc: 1337420384, apk: 800483665, date: "2026-12-27" };
+  // Baked fallback = release v0.1.0-26122922 (2026-12-30); the live call below replaces it.
+  var REL = { name: "0.1.0", code: "26122922", pc: 1238268191, apk: 711523910, date: "2026-12-30" };
 
   // The game's 11 languages, largest by number of speakers first.
   var LANGS = [
@@ -19,7 +19,7 @@
     { c: "ja", n: "日本語" }, { c: "pl", n: "Polski" }, { c: "he", n: "עברית", rtl: true }
   ];
   var lang = document.documentElement.lang || "en";
-  // Community links: paste each address here when the account exists. An empty one stays "coming soon".
+  // Community links: paste each address here when the account exists. An empty one is not shown at all.
   var LINKS = { discord: "", whatsapp: lang === "he" ? "https://chat.whatsapp.com/HjeC4guNKvhDaCUSSGif28" : "", youtube: "" };
   // Site root, from this script's own address (…/karmi/js/site.js), so language pages work from any folder.
   // The accessibility statement page (<lang>/accessibility.html): the language menu opens the same page in the other language.
@@ -99,8 +99,8 @@
   document.querySelectorAll("[data-dl]").forEach(function (a) { a.href = COUNTER + (a.getAttribute("data-dl") === "pc" ? "pc" : "apk") + "?l=" + lang + (SRC ? "&src=" + encodeURIComponent(SRC) : ""); });
 
   Object.keys(LINKS).forEach(function (k) {
-    if (!LINKS[k]) {   // not open yet: says "coming soon" and does nothing
-      document.querySelectorAll('[data-link="' + k + '"]').forEach(function (a) { a.setAttribute("aria-disabled", "true"); });
+    if (!LINKS[k]) {   // not open yet: not shown (a row of "coming soon" looks like an empty place; 2026-12-30)
+      document.querySelectorAll('[data-link="' + k + '"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
       return;
     }
     document.querySelectorAll('[data-link="' + k + '"]').forEach(function (a) {
@@ -108,6 +108,37 @@
       var b = a.querySelector("[data-soon]"); if (b) b.remove();
     });
   });
+
+  var comm = document.querySelector("#community .comm"); if (comm && !comm.querySelector(".cc")) comm.style.display = "none";
+
+  // A link to a part of the page (…/en/#download, from the other pages) lands on that part: the page's smooth scrolling lost
+  // the browser's own jump while the page was loading (2026-12-30).
+  if (location.hash.length > 1) {
+    var moved = false, go = function () { var h = document.getElementById(location.hash.slice(1)); if (h && !moved) h.scrollIntoView({ behavior: "instant", block: "start" }); };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (n) { addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+    if (document.readyState === "complete") go(); else addEventListener("load", go);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  }
+
+  // Screenshots open large: a click, a tap or Enter; Escape, a click or the x closes.
+  var shots = document.querySelectorAll(".gallery img");
+  if (shots.length && window.HTMLDialogElement) {
+    var css = document.createElement("style");
+    css.textContent = ".gallery img{cursor:zoom-in}.shotbox{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none}.shotbox::backdrop{background:rgba(8,5,3,.92)}"
+      + ".shotbox img{display:block;width:min(96vw,calc(88vh*16/9),1440px);height:auto;border-radius:8px;box-shadow:0 0 0 1px rgba(216,178,90,.6);cursor:zoom-out}"
+      + ".shotbox button{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:1px solid #d8b25a;background:rgba(17,11,7,.85);color:#f6e09a;font-size:24px;line-height:1;cursor:pointer}";
+    document.head.appendChild(css);
+    var dlg = document.createElement("dialog"), big = document.createElement("img"), cl = document.createElement("button"), xb = document.querySelector("[data-a11y-close]");
+    dlg.className = "shotbox"; cl.type = "button"; cl.textContent = "\u00d7"; cl.setAttribute("aria-label", (xb && xb.getAttribute("aria-label")) || "Close");
+    dlg.appendChild(big); dlg.appendChild(cl); document.body.appendChild(dlg);
+    dlg.addEventListener("click", function () { dlg.close(); });
+    shots.forEach(function (im) {
+      im.tabIndex = 0; im.setAttribute("role", "button");
+      function open() { big.src = im.currentSrc || im.src; big.alt = im.alt; dlg.setAttribute("aria-label", im.alt); dlg.showModal(); }
+      im.addEventListener("click", open);
+      im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
 
   // Accessibility menu: text size, high contrast, underlined links, plain font, no animation. Kept per visitor.
   var A = { z: 0, contrast: false, links: false, font: false, still: false }, root = document.documentElement;
