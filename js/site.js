@@ -233,3 +233,53 @@
     a.addEventListener("click", function () { if (shown) return; shown = true; from = a; setTimeout(function () { bar.hidden = false; }, 900); });
   });
 })();
+
+/* Karmi site: "Send myself the link", for visitors who can't download right now. Shown only where it helps:
+   1. iPhone, iPad and Mac: Karmi has no version for them, so in the top buttons this one takes the place of the two downloads.
+   2. Android on mobile data: one text line under the buttons, to keep the link for Wi-Fi.
+   Everyone else sees no change. The link carries ?src=later-<lang>, so the counter shows who came back.
+   Nothing is sent or stored here: it opens the device's own share menu, or copies the link. */
+(function () {
+  var cta = document.querySelectorAll(".cta"); if (!cta.length) return;
+  var n = navigator, ua = n.userAgent, q = /[?&]later=(apple|cell)/.exec(location.search);
+  var kind = q ? q[1] : /iPhone|iPad|iPod|Macintosh/.test(ua) ? "apple" : /Android/i.test(ua) && n.connection && n.connection.type === "cellular" ? "cell" : "";
+  if (!kind) return;
+  // b button · c copy · k copied · n note on Apple devices · w line on mobile data · m the message
+  var T = {
+    en: { b: "Send myself the link", c: "Copy link", k: "Copied", n: "Karmi plays on Windows PCs and Android phones. Send yourself the link and download it there.", w: "On mobile data? Save the link for Wi-Fi", m: "Karmi, a free strategy game for Windows PC and Android. Download it here:" },
+    zh: { b: "把链接发给自己", c: "复制链接", k: "已复制", n: "Karmi 支持 Windows 电脑和安卓手机。把链接发给自己，到那台设备上下载。", w: "正在用流量？先保存链接，连上 Wi-Fi 再下载", m: "Karmi，免费策略游戏，支持 Windows 电脑和安卓手机。下载：" },
+    es: { b: "Enviarme el enlace", c: "Copiar enlace", k: "Copiado", n: "Karmi funciona en PC con Windows y en móviles Android. Envíate el enlace y descárgalo allí.", w: "¿Usas datos móviles? Guarda el enlace para el wifi", m: "Karmi, un juego de estrategia gratis para PC con Windows y Android. Descárgalo aquí:" },
+    ar: { b: "أرسل الرابط لنفسي", c: "نسخ الرابط", k: "تم النسخ", n: "تعمل كارمي على أجهزة ويندوز وهواتف أندرويد. أرسل الرابط إلى نفسك وحمّلها هناك.", w: "تستخدم بيانات الهاتف؟ احفظ الرابط إلى أن تتصل بالواي فاي", m: "كارمي، لعبة استراتيجية مجانية لويندوز وأندرويد. حمّلها من هنا:" },
+    fr: { b: "M'envoyer le lien", c: "Copier le lien", k: "Copié", n: "Karmi se joue sur PC Windows et sur téléphone Android. Envoyez-vous le lien et téléchargez le jeu là-bas.", w: "En données mobiles ? Gardez le lien pour le Wi-Fi", m: "Karmi, un jeu de stratégie gratuit pour PC Windows et Android. À télécharger ici :" },
+    pt: { b: "Enviar o link para mim", c: "Copiar link", k: "Copiado", n: "Karmi roda em PC com Windows e em celulares Android. Envie o link para você e baixe por lá.", w: "Usando dados móveis? Guarde o link para o Wi-Fi", m: "Karmi, um jogo de estratégia grátis para PC com Windows e Android. Baixe aqui:" },
+    ru: { b: "Отправить ссылку себе", c: "Копировать", k: "Скопировано", n: "Karmi работает на ПК с Windows и телефонах Android. Отправь ссылку себе и скачай игру там.", w: "Мобильный интернет? Сохрани ссылку до Wi-Fi", m: "Karmi, бесплатная стратегия для ПК с Windows и Android. Скачать здесь:" },
+    de: { b: "Link an mich senden", c: "Link kopieren", k: "Kopiert", n: "Karmi läuft auf Windows-PCs und Android-Handys. Schick dir den Link und lade das Spiel dort herunter.", w: "Mobile Daten? Link für später im WLAN sichern", m: "Karmi, ein kostenloses Strategiespiel für Windows-PC und Android. Hier herunterladen:" },
+    ja: { b: "自分にリンクを送る", c: "リンクをコピー", k: "コピー済み", n: "KarmiはWindows PCとAndroidで遊べます。自分にリンクを送って、そちらでダウンロードしてください。", w: "モバイル通信中？リンクを保存してWi-Fiで", m: "Karmi、Windows PCとAndroid向けの無料戦略ゲーム。ダウンロードはこちら：" },
+    pl: { b: "Wyślij sobie link", c: "Kopiuj link", k: "Skopiowano", n: "Karmi działa na PC z Windows i telefonach z Androidem. Wyślij sobie link i pobierz grę tam.", w: "Dane komórkowe? Zachowaj link na Wi-Fi", m: "Karmi, darmowa gra strategiczna na PC z Windows i Androida. Pobierz tutaj:" },
+    he: { b: "שליחת הקישור אליי", c: "העתקת קישור", k: "הועתק", n: "קארמי עובד על מחשב Windows ועל טלפון אנדרואיד. שלחו לעצמכם את הקישור והורידו משם.", w: "גולשים בלי Wi-Fi? שמרו את הקישור לאחר כך", m: "קארמי, משחק אסטרטגיה חינמי למחשב Windows ולאנדרואיד. להורדה:" }
+  };
+  var lang = document.documentElement.lang; if (!T[lang]) lang = "en";
+  var S = T[lang], url = "https://eccbaby-ux.github.io/karmi/" + lang + "/?src=later-" + lang;
+  var css = document.createElement("style");
+  css.textContent = ":lang(ja) .latern{word-break:auto-phrase}.later-apple .cta [data-dl]{display:none}.later-apple .cta .gbtn{cursor:pointer;background:none}" +
+    ".latern{max-width:460px;margin:14px auto 0;padding-inline:12px;color:#e2d4b6;font-size:16px;line-height:1.55;text-align:center;text-wrap:balance;text-shadow:0 1px 8px #000}" +
+    ".laterw{display:block;margin:10px auto 0;padding:10px 12px;border:0;background:none;color:var(--ink);font:500 15px/1.5 var(--body);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-shadow:0 1px 8px #000;text-wrap:balance;cursor:pointer}";
+  document.head.appendChild(css);
+  if (kind === "apple") document.documentElement.classList.add("later-apple");
+  cta.forEach(function (box) {
+    var b = document.createElement("button"), t = document.createElement("span"), first = kind === "cell" ? S.w : n.share ? S.b : S.c;
+    b.type = "button"; b.setAttribute("aria-live", "polite"); t.textContent = first; b.appendChild(t);
+    b.className = kind === "cell" ? "laterw" : "gbtn";
+    if (kind === "cell") box.after(b);
+    else { var p = document.createElement("p"); p.className = "latern"; p.textContent = S.n; box.appendChild(b); box.after(p); }
+    b.addEventListener("click", function () {
+      if (n.share) { n.share({ title: "Karmi", text: S.m, url: url }).catch(function () {}); return; }
+      function ok() { t.textContent = S.k; setTimeout(function () { t.textContent = first; }, 2000); }
+      function old() {
+        var a = document.createElement("textarea"); a.readOnly = true; a.style.cssText = "position:fixed;opacity:0"; a.value = url; document.body.appendChild(a); a.select();
+        try { if (document.execCommand("copy")) ok(); } catch (e) {} a.remove(); b.focus();
+      }
+      if (n.clipboard) n.clipboard.writeText(url).then(ok, old); else old();
+    });
+  });
+})();
