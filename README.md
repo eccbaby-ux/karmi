@@ -7,7 +7,7 @@ It's a static page (HTML, CSS and one small script) served by GitHub Pages.
 - The version line reads the GitHub API when the page loads. The numbers already in `index.html` are the fallback.
 - 11 languages, the same set as the game, listed largest first: English, 中文, Español, العربية, Français, Português, Русский, Deutsch, 日本語, Polski and עברית.
   The page picks the visitor's browser language, with English as the fallback. The globe menu opens the chosen language's page and remembers the choice; `?lang=xx` also works.
-  The game trailer (`media/trailer.mp4`, 1080p; `media/trailer-720.mp4` on narrow screens) is the same film in every language.
+  The game trailer plays with its words in the page's language: `media/trailer-<lang>.mp4` (1080p); English has `media/trailer.mp4` and `media/trailer-720.mp4` (narrow screens).
   The story trailer plays dubbed in the chosen language, and only that language's video loads, only when it plays.
 
 **Community links:** when the Discord or YouTube account exists, paste its address into `LINKS` in `js/site.js`. Its card then appears by itself; while the address is empty nothing is shown.
